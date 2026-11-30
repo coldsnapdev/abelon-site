@@ -61,6 +61,15 @@
   ul.notes li { margin: 2px 0; }
   .theory { font-style: italic; color: var(--ink2); }
   blockquote { border-left: 2px solid var(--rule); padding: 2px 0 2px 12px; margin: .5rem 0; font-style: italic; color: var(--ink2); font-size: .9em; }
+  .part { margin-top: 1rem; padding-top: .8rem; border-top: .5px solid var(--rule-faint); }
+  .part:first-of-type { border-top: none; }
+  .pt { font-family: 'Cinzel', serif; font-size: .72em; font-weight: 600; color: var(--ink); letter-spacing: .04em; }
+  .pt small { font-family: 'Crimson Pro', serif; font-size: .95em; font-weight: 400; font-style: italic; color: var(--ink3); letter-spacing: 0; margin-left: 6px; }
+  dl.cs { display: grid; grid-template-columns: 7.5em 1fr; gap: 3px 12px; font-size: .9em; margin-top: .35rem; }
+  dl.cs dt { font-family: 'Cinzel', serif; font-size: .58em; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); padding-top: .45em; }
+  dl.cs dd { margin: 0; }
+  dl.cs dd.now { color: var(--gold); }
+  @media (max-width: 480px) { dl.cs { grid-template-columns: 1fr; } dl.cs dt { padding-top: .5em; } }
   .tools { display: flex; gap: 8px; justify-content: center; margin-top: 18px; }
   button { font-family: 'Cinzel', serif; font-size: .55em; letter-spacing: .18em; text-transform: uppercase; background: transparent; color: var(--ink2); border: .5px solid var(--rule); border-radius: 4px; padding: 8px 14px; cursor: pointer; }
   button:hover { color: var(--gold); border-color: rgba(212,169,64,.4); }
@@ -83,136 +92,34 @@
   <div class="heading">Right now</div>
 
   <details class="q urgent" open>
-    <summary><span class="qt">Blood at the Shallow Tuber</span><span class="kind main">Main · urgent</span><span class="hook">Alric Venn is dead on the floor of his private room, and you are standing over him.</span></summary>
+    <summary><span class="qt">The Assassinations</span><span class="kind main">Main · tonight</span><span class="hook">Three of Tallowhaven's powers each wanted another dead before tomorrow's signing. Alric Venn is the one who died.</span></summary>
     <div class="body">
-      <p>You came to the lower door of the Shallow Tuber, Alric let you in himself, and Danzel told him that when you threaten the family, there are consequences. Alric drew a sword from his cane. He tried to buy Jenok off mid-fight and nearly managed it. Tenok's spear ended it.</p>
-      <span class="lbl">Where things stand</span>
-      <ul class="notes">
-        <li>Coll, Oskar's man, came through the door at the worst possible moment. Jenok has him in a grapple, and he's seen everything.</li>
-        <li>Oskar is upstairs at the bar, drinking the night away because Danzel suggested he should.</li>
-        <li>Wren is back at the stables.</li>
-      </ul>
-      <span class="lbl">Your plan</span>
-      <ul class="obj">
-        <li class="done">Kill Alric Venn</li>
-        <li>Deal with Coll</li>
-        <li>Bring Oskar down to the room and leave one of his own daggers in Alric's wound</li>
-        <li>Leave Tallowhaven tonight</li>
-      </ul>
+      <div class="part"><div class="pt">Seva's commission<small>the Amber Cup · Jenok, Tenok, Danzel</small></div><dl class="cs"><dt>The offer</dt><dd>Oskar Sternov gone by morning, or at least kept out of tomorrow afternoon's final negotiations. 100gp to anyone with his blood on their hands, less for anyone she thinks might be found out. Don't expose the network, <i>"or worse still, make it look like Alric did it"</i>.</dd><dt>Your choice</dt><dd>Taken in principle, then turned on Alric instead. Nobody asked Seva first.</dd><dt>Where it stands</dt><dd class="now">Oskar is alive. Seva expects to see you in the morning, <i>"one way or the other"</i>.</dd></dl></div>
+      <div class="part"><div class="pt">Alric's commission<small>the Shallow Tuber · Wren, An</small></div><dl class="cs"><dt>The offer</dt><dd>Seva brought down, <i>"six feet if possible"</i>. Gold for An; for Wren, a choice of spells, introductions to more powerful wizards, or access to the Grandest Library in Abelon.</dd><dt>Your choice</dt><dd>Refused. Wren argued it was short-sighted, and when Danzel heard, he took it as a threat to his family.</dd><dt>Where it stands</dt><dd class="now">Alric is dead. Nobody will be collecting on his offer.</dd></dl></div>
+      <div class="part"><div class="pt">Oskar's commission<small>Honeywell · Danzel, Jenok, Tenok, An</small></div><dl class="cs"><dt>The offer</dt><dd>You arrived to overhear Oskar briefing Coll to kill Alric: <i>"Alric's got to go... I didn't save you for nothing."</i></dd><dt>Your choice</dt><dd>Danzel offered to do it himself. Better to be paid and know the job was done than to leave it to Coll. 200gp danger pay, less 100gp for the two +1 daggers he asked for and kept.</dd><dt>Where it stands</dt><dd class="now">Done, though not the way Oskar pictures it. He still owes 100gp and expects Danzel to come and find him in the morning.</dd></dl></div>
+      <div class="part"><div class="pt">Danzel's own reasons</div><dl class="cs"><dt>Why</dt><dd>Alric wanted Seva dead. For Danzel, that made it family: <i>"if he doesn't succeed today, he'll succeed next week."</i></dd><dt>Your choice</dt><dd>Before leaving Honeywell, Danzel charmed Oskar into spending the night drinking at the Shallow Tuber, so he'd be on hand to take the blame.</dd><dt>Where it stands</dt><dd class="now">Oskar is at the Tuber's bar, drinking, and watched Danzel cast the spell on him.</dd></dl></div>
+      <div class="part"><div class="pt">Tonight<small>the Shallow Tuber, lower room</small></div>
+        <p>Alric let you in himself and drew a sword from his cane. He tried to buy Jenok off mid-fight and nearly managed it. Tenok's spear ended it. Then Coll came through the door. Jenok has him in a grapple, and he's seen everything. Wren stayed at the stables: he won't take part in a murder over town politics, but he won't stop you.</p>
+        <span class="lbl">Your plan</span>
+        <ul class="obj">
+          <li class="done">Kill Alric Venn</li>
+          <li>Deal with Coll</li>
+          <li>Bring Oskar down to the room and leave one of his own daggers in Alric's wound</li>
+          <li>Leave Tallowhaven tonight</li>
+        </ul>
+      </div>
     </div>
   </details>
 
-  <div class="heading">Tallowhaven</div>
+  <div class="heading">The divine</div>
 
   <details class="q">
-    <summary><span class="qt">Seva's Commission</span><span class="kind">The Sables</span><span class="hook">Seva wanted Oskar out of the way before the final negotiations. Oskar is still breathing.</span></summary>
+    <summary><span class="qt">The Gods' Relics</span><span class="kind main">Main · the divine</span><span class="hook">A ring and a box taken from the Everbloom Shrine, a wellspring with the wrong god in it, and a black sickness that seems to run through all of it.</span></summary>
     <div class="body">
-      <p>In a hidden room at the Amber Cup, Seva asked for Oskar Sternov to be gone by morning, or at least stopped from playing any part in tomorrow afternoon's final negotiations.</p>
-      <span class="lbl">Her terms</span>
-      <ul class="notes">
-        <li>100gp to anyone with Oskar's blood on their hands, less for anyone she thinks might be found out.</li>
-        <li>Don't expose the network, <i>"or worse still, make it look like Alric did it"</i>.</li>
-      </ul>
-      <span class="lbl">Objectives</span>
-      <ul class="obj">
-        <li>Stop Oskar taking part in the negotiations</li>
-        <li>See Seva in the morning, <i>"one way or the other"</i></li>
-      </ul>
-      <p class="theory">You went after Alric instead, and nobody asked Seva first. How she'll take it is anyone's guess.</p>
-    </div>
-  </details>
-
-  <details class="q">
-    <summary><span class="qt">Oskar's Contract</span><span class="kind">Danzel</span><span class="hook">Oskar hired Danzel to kill Alric. Alric is dead, just not the way Oskar pictured it.</span></summary>
-    <div class="body">
-      <p>Danzel walked into Honeywell and offered to do the job Oskar was briefing Coll on. Oskar recognised him as a Sable and hired him anyway.</p>
-      <span class="lbl">The deal</span>
-      <ul class="notes">
-        <li>200gp "danger pay", less 100gp for the two +1 daggers Danzel asked for and kept.</li>
-        <li>Oskar still owes 100gp and expects Danzel to come and find him in the morning.</li>
-        <li>Oskar watched Danzel cast a spell on him.</li>
-      </ul>
-      <span class="lbl">Objectives</span>
-      <ul class="obj">
-        <li class="done">Kill Alric Venn</li>
-        <li>Collect the remaining 100gp (if you're still in town)</li>
-      </ul>
-    </div>
-  </details>
-
-  <details class="q">
-    <summary><span class="qt">M D P</span><span class="kind">Mystery</span><span class="hook">Someone was disappointed the blockade fell, and wants to meet Oskar soon.</span></summary>
-    <div class="body">
-      <p>In Oskar's desk at Honeywell you found a note:</p>
-      <blockquote>Disappointed to hear the blockade has fallen. Must meet soon. — M D P</blockquote>
-      <span class="lbl">What you know</span>
-      <ul class="notes">
-        <li>Seva says Oskar is backed by someone unknown, rich and powerful.</li>
-        <li>Oskar told Coll he's under pressure he can't withstand.</li>
-        <li>Alric claimed to know who M D P is. He offered the name in exchange for you leaving, and you declined.</li>
-      </ul>
-      <span class="lbl">Your guesses</span>
-      <p class="theory">Morford Price, the town elder from Stillwater. Edvar Crost. Marek. Whoever it is, An thinks they're the one behind the blockade, and so behind Oskar.</p>
-    </div>
-  </details>
-
-  <details class="q">
-    <summary><span class="qt">The Everbloom Catacombs</span><span class="kind">The divine</span><span class="hook">There is something under the Everbloom Shrine, and Jenok wants into it.</span></summary>
-    <div class="body">
-      <p>Beneath the shrine to Aeron and Zareth lie catacombs nobody living has entered. Costin was a young hand under Adelina Thorncroft, a keeper with secrets who was very fond of the catacombs. She told him that if he ever grew as curious as she was, he should find her ledger.</p>
-      <span class="lbl">What you have</span>
-      <ul class="notes">
-        <li>The Shrinekeepers' Ledger, which Huw had taken from Otho. Pages have been torn out, and neither the ring nor the box appears in its list of donations.</li>
-        <li>An annotation: <i>"Door?"</i>, with the numbers 15, 6, 2, 3 and 4 written around a circle.</li>
-        <li>Costin's word that the shrine is usually deserted after about 6pm. He thinks you haven't found the ledger yet.</li>
-        <li>Costin's one request: <i>"Please don't remove without replacing. The shrine's lost enough as it is."</i></li>
-      </ul>
-      <span class="lbl">Objectives</span>
-      <ul class="obj">
-        <li>Work out what the numbers around the circle mean</li>
-        <li>Find a way into the catacombs</li>
-      </ul>
-      <p class="theory">One of the donors in the ledger is a "Garo Marro". You wonder whether Costin Marrow is family.</p>
-    </div>
-  </details>
-
-  <details class="q">
-    <summary><span class="qt">The Ring and the Box</span><span class="kind">The divine</span><span class="hook">Two relics from the Everbloom Shrine, two different gods, and one of them has answered.</span></summary>
-    <div class="body">
-      <p>The ring was Dohyuk's before it reached you; you took it from Idony after the ambush on the road. The box came to Wren from Otho. Both were taken from the Everbloom Shrine.</p>
-      <span class="lbl">What you know</span>
-      <ul class="notes">
-        <li>Costin says relics of the gods need a power source. Near one, they "talk to you slowly", and an hour of quiet contemplation will do it.</li>
-        <li>Wren attuned the box at the dry Wellspring. It unmakes whatever is shut inside it. Wren also warns: don't put your hands in.</li>
-        <li>Tenok spent the same hour with the ring and got nothing at all.</li>
-        <li>You also carry Isolde's pots and her rod, from Huw, and Mirelda's Coin, from Seva. That's four gods' worth of objects.</li>
-      </ul>
-      <span class="lbl">Objectives</span>
-      <ul class="obj">
-        <li class="done">Attune the box</li>
-        <li>Find somewhere the ring will answer</li>
-      </ul>
-    </div>
-  </details>
-
-  <details class="q">
-    <summary><span class="qt">The Dry Wellspring</span><span class="kind">Mystery</span><span class="hook">An Aeronic wellspring north of Tallowhaven, with no Aeron in it.</span></summary>
-    <div class="body">
-      <p>Costin said it should never have run dry, and that Rue would be crushed to hear it. When you went back, the ring did nothing and the box hummed. Costin was surprised to find a source there at all: no sign of Aeron, <i>"and even stranger, perhaps, that his brother is here."</i></p>
-      <p>Then something crawled out of the pit: a creature made of the same black stuff you saw in the wolves and in Arjay's blood. Fire finished it.</p>
-      <span class="lbl">Open questions</span>
-      <ul class="notes">
-        <li>Why is Zareth at a site that belongs to Aeron?</li>
-        <li>Rue and Dagny still don't know.</li>
-      </ul>
-    </div>
-  </details>
-
-  <details class="q">
-    <summary><span class="qt">Otho Wickthorn</span><span class="kind">Mystery</span><span class="hook">The Threadbare Spine is half rubble, and its owner is gone.</span></summary>
-    <div class="body">
-      <p>Huw says Otho caught him with the ledger and lashed out, and the Spine came down. Huw ended up under it, at the Mercy House. Otho is nowhere to be found: no body, no trace of illusion. He has simply fled.</p>
-      <p class="theory">Your theory: Otho's habit of collecting relics, taking without replacing, may be what's making the shrine sicken. You've also wondered whether he's the real villain in all this.</p>
+      <div class="part"><div class="pt">The ring and the box<small></small></div><dl class="cs"><dt>What you know</dt><dd>Both were taken from the Everbloom Shrine. The ring was Dohyuk's before it reached you; you took it from Idony after the ambush on the road. The box came to Wren from Otho. Costin says relics of the gods need a power source: near one they "talk to you slowly", and an hour of quiet contemplation will do it. You also carry Isolde's pots and rod, from Huw, and Mirelda's Coin, from Mira: four gods' worth of objects.</dd><dt>Your choice</dt><dd>At the dry Wellspring, Wren spent the hour with the box and Tenok with the ring.</dd><dt>Where it stands</dt><dd class="now">The box answered Wren: it unmakes whatever is shut inside it, and he warns you not to put your hands in. The ring gave Tenok nothing at all.</dd></dl></div>
+      <div class="part"><div class="pt">Everbloom and its catacombs<small></small></div><dl class="cs"><dt>What you know</dt><dd>Catacombs lie beneath the shrine to Aeron and Zareth, and nobody living has been inside. Costin was a young hand under Adelina Thorncroft, a keeper with secrets who loved the catacombs; she told him to find her ledger if he ever grew as curious as she was. The ledger has pages torn out, no record of the ring or the box, and an annotation, <i>"Door?"</i>, with 15, 6, 2, 3 and 4 written around a circle. The shrine is usually deserted after about 6pm. Costin's one request: <i>"Please don't remove without replacing."</i></dd><dt>Your choice</dt><dd>You kept the ledger and haven't told Costin you have it. Jenok wants into the catacombs, after tonight's business.</dd><dt>Where it stands</dt><dd class="now">Nobody has worked out the numbers or found the way in. <span class="theory">You wonder whether "Garo Marro", a donor in the ledger, is Costin Marrow's family.</span></dd></dl></div>
+      <div class="part"><div class="pt">The dry Wellspring<small>north of Tallowhaven</small></div><dl class="cs"><dt>What you know</dt><dd>An Aeronic wellspring that Costin says should never have run dry. When you went back, the ring did nothing and the box hummed. Costin found no sign of Aeron there, <i>"and even stranger, perhaps, that his brother is here."</i></dd><dt>Your choice</dt><dd>You told Costin. Rue and Dagny still don't know.</dd><dt>Where it stands</dt><dd class="now">Open: why is Zareth at a site that belongs to Aeron?</dd></dl></div>
+      <div class="part"><div class="pt">The sickness<small></small></div><dl class="cs"><dt>What you know</dt><dd>Black, diseased blood in the wolves and bears, and at Arjay's death. Arjay knew more than he let on, and he was the one who suggested burning. Mira speaks of crops browning and the land declining. At the Wellspring, a creature made of the same stuff crawled out of the pit; fire killed it. Wren's reading: nothing he knows says it should exist, and concentrated enough, it might grow a will of its own.</dd><dt>Where it stands</dt><dd class="now">Nobody yet knows what it is, where it comes from, or how to be rid of it.</dd></dl></div>
     </div>
   </details>
 
@@ -231,7 +138,6 @@
       <p class="theory">Foss at the Trumpet offered to run a missing-person notice for him.</p>
     </div>
   </details>
-
   <details class="q">
     <summary><span class="qt">Justice for Arjay</span><span class="kind main">Main</span><span class="hook">Arjay was murdered at the Driftwood blockade camp, and the trail went east.</span></summary>
     <div class="body">
@@ -250,7 +156,6 @@
       <p class="theory">Jenok holds Oskar responsible, at one remove, for funding the blockade that put you all in that camp.</p>
     </div>
   </details>
-
   <details class="q">
     <summary><span class="qt">Marek Talan</span><span class="kind">Broken Wing</span><span class="hook">The preacher whose words became a sign on walls across the Reach.</span></summary>
     <div class="body">
@@ -263,15 +168,28 @@
     </div>
   </details>
 
+  <div class="heading">Loose threads</div>
+
   <details class="q">
-    <summary><span class="qt">The Sickness</span><span class="kind">Mystery</span><span class="hook">Black blood in the wolves, the bears, Arjay, and now something that walks on its own.</span></summary>
+    <summary><span class="qt">Otho Wickthorn</span><span class="kind">Mystery</span><span class="hook">The Threadbare Spine is half rubble, and its owner is gone.</span></summary>
     <div class="body">
+      <p>Huw says Otho caught him with the ledger and lashed out, and the Spine came down. Huw ended up under it, at the Mercy House. Otho is nowhere to be found: no body, no trace of illusion. He has simply fled.</p>
+      <p class="theory">Your theory: Otho's habit of collecting relics, taking without replacing, may be what's making the shrine sicken. You've also wondered whether he's the real villain in all this.</p>
+    </div>
+  </details>
+  <details class="q">
+    <summary><span class="qt">M D P</span><span class="kind">Mystery</span><span class="hook">Someone was disappointed the blockade fell, and wants to meet Oskar soon.</span></summary>
+    <div class="body">
+      <p>In Oskar's desk at Honeywell you found a note:</p>
+      <blockquote>Disappointed to hear the blockade has fallen. Must meet soon. — M D P</blockquote>
+      <span class="lbl">What you know</span>
       <ul class="notes">
-        <li>The animals in the woods carried a black, diseased blood, and Arjay knew more about it than he let on. He was the one who suggested burning.</li>
-        <li>Crops browning and land in decline, Mira says.</li>
-        <li>The creature at the Wellspring was made of the same stuff, and it didn't like fire.</li>
-        <li>Wren's Arcana: nothing he's read says this should exist, and concentrated enough, it might become something with a will of its own.</li>
+        <li>Seva says Oskar is backed by someone unknown, rich and powerful.</li>
+        <li>Oskar told Coll he's under pressure he can't withstand.</li>
+        <li>Alric claimed to know who M D P is. He offered the name in exchange for you leaving, and you declined.</li>
       </ul>
+      <span class="lbl">Your guesses</span>
+      <p class="theory">Morford Price, the town elder from Stillwater. Edvar Crost. Marek. Whoever it is, An thinks they're the one behind the blockade, and so behind Oskar.</p>
     </div>
   </details>
 
