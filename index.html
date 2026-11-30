@@ -424,16 +424,7 @@ function updateSize(val) {
 </script>
 
 <script>
-/* =========================================================================
-   Pulls "today" from the same jsonbin store the Almanac writes to.
-   Use the SAME Bin ID and Master Key as abelon-almanac.html's CONFIG,
-   so both pages read the one shared date.
-   ========================================================================= */
-const ALMANAC_CONFIG = {
-  JSONBIN_BIN_ID: '6a549f63f5f4af5e29870119',
-  JSONBIN_API_KEY: '$2a$10$BdfEMi4O0SI/n0sjbexlUe1YTnv4AhYrrfurqqBE2nthnYcnUgRNe'
-};
-
+/* Today's date comes from almanac.json, the same file the Almanac page reads. */
 const ALMANAC_MONTHS = ['Saelwyn','Saelmora','Saeleth','Vanewyn','Vanemora','Vaneeth','Thalwyn','Thalmora','Thaleth'];
 const ALMANAC_SEASON_OF_MONTH = ['Spring','Spring','Spring','Autumn','Autumn','Autumn','Winter','Winter','Winter'];
 const ALMANAC_FESTIVALS = [ { dayOfYear: 120, name: 'Halfbright' }, { dayOfYear: 240, name: 'Halfnight' }, { dayOfYear: 360, name: 'Nighthold' } ];
@@ -450,19 +441,11 @@ async function loadTodayBanner() {
   const festEl = document.getElementById('today-festival');
   if (!dateEl) return;
 
-  if (ALMANAC_CONFIG.JSONBIN_BIN_ID === 'YOUR_BIN_ID_HERE') {
-    dateEl.textContent = 'The Almanac awaits';
-    subEl.textContent = 'Set up the shared calendar to see today\'s date here';
-    return;
-  }
-
   try {
-    const res = await fetch(`https://api.jsonbin.io/v3/b/${ALMANAC_CONFIG.JSONBIN_BIN_ID}/latest`, {
-      headers: { 'X-Master-Key': ALMANAC_CONFIG.JSONBIN_API_KEY }
-    });
+    const res = await fetch('almanac.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('fetch failed');
     const data = await res.json();
-    const { year, month, day } = data.record.currentDate;
+    const { year, month, day } = data.currentDate;
 
     dateEl.textContent = `${almanacOrdinal(day)} ${ALMANAC_MONTHS[month-1]}, ${year.toLocaleString('en-US')}`;
 
