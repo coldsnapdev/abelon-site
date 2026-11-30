@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quest Log — Abelon</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&display=swap');
+
+  :root {
+    --bg: #1a1208; --bg2: #241a0e; --bg3: #2e2010;
+    --ink: #e8d9bc; --ink2: #c4a882; --ink3: #8a7a65;
+    --accent: #c4a882; --gold: #d4a940;
+    --rule: #5a4a38; --rule-faint: rgba(90,74,56,0.4);
+    --card-bg: rgba(36,26,14,0.8); --card-border: rgba(196,168,130,0.2);
+    --teal: #5DCAA5; --pink: #ED93B1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse at 50% 0%, rgba(60,40,15,0.6) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 90%, rgba(15,10,5,0.8) 0%, transparent 60%);
+    color: var(--ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px; line-height: 1.6; min-height: 100vh; padding: 0 0 4rem;
+  }
+  a { color: var(--ink2); }
+  .page { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+  .hero { text-align: center; padding: 3.5rem 1rem 1.6rem; }
+  .hero-label { font-family: 'Cinzel', serif; font-size: .55em; letter-spacing: .5em; text-transform: uppercase; color: var(--ink3); display: block; margin-bottom: 14px; }
+  .hero-title { font-family: 'Cinzel', serif; font-size: clamp(2em, 7vw, 3em); font-weight: 700; color: var(--accent); letter-spacing: .05em; line-height: 1.1; }
+  .hero-rule { width: 120px; height: .5px; background: var(--rule); margin: 18px auto; }
+  .hero-intro { font-size: .9em; font-style: italic; color: var(--ink2); max-width: 520px; margin: 0 auto; }
+  .asof { font-family: 'Cinzel', serif; font-size: .55em; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-top: 14px; }
+
+  .heading { font-family: 'Cinzel', serif; font-size: .55em; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--ink3); border-bottom: .5px solid var(--rule-faint); padding-bottom: 8px; margin: 2.4rem 0 1rem; }
+
+  details.q { background: var(--card-bg); border: .5px solid var(--card-border); border-radius: 6px; margin-bottom: 10px; }
+  details.q[open] { border-color: rgba(212,169,64,.35); }
+  details.q.urgent { border-left: 3px solid var(--gold); }
+  summary { list-style: none; cursor: pointer; padding: 12px 16px; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; }
+  summary::-webkit-details-marker { display: none; }
+  .qt { font-family: 'Cinzel', serif; font-size: .85em; font-weight: 600; color: var(--ink); letter-spacing: .03em; }
+  .kind { font-family: 'Cinzel', serif; font-size: .5em; letter-spacing: .2em; text-transform: uppercase; color: var(--ink3); white-space: nowrap; }
+  .kind.main { color: var(--gold); }
+  .kind.done { color: var(--teal); }
+  .kind.no { color: var(--pink); }
+  .hook { grid-column: 1 / -1; font-size: .85em; font-style: italic; color: var(--ink2); }
+  .body { padding: 2px 16px 14px; border-top: .5px solid var(--rule-faint); }
+  .body p { font-size: .9em; margin: .7rem 0 .4rem; }
+  .lbl { font-family: 'Cinzel', serif; font-size: .5em; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); display: block; margin: .9rem 0 .2rem; }
+  ul.obj { list-style: none; font-size: .9em; }
+  ul.obj li { padding: 2px 0 2px 26px; position: relative; }
+  ul.obj li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 12px; height: 12px; border: 1px solid var(--ink3); border-radius: 2px; }
+  ul.obj li.done { color: var(--ink3); }
+  ul.obj li.done::before { border-color: var(--teal); background: rgba(93,202,165,.25); }
+  ul.obj li.done::after { content: "✓"; position: absolute; left: 3px; top: .05em; font-size: .8em; color: var(--teal); }
+  ul.notes { font-size: .9em; padding-left: 1.1em; }
+  ul.notes li { margin: 2px 0; }
+  .theory { font-style: italic; color: var(--ink2); }
+  blockquote { border-left: 2px solid var(--rule); padding: 2px 0 2px 12px; margin: .5rem 0; font-style: italic; color: var(--ink2); font-size: .9em; }
+  .tools { display: flex; gap: 8px; justify-content: center; margin-top: 18px; }
+  button { font-family: 'Cinzel', serif; font-size: .55em; letter-spacing: .18em; text-transform: uppercase; background: transparent; color: var(--ink2); border: .5px solid var(--rule); border-radius: 4px; padding: 8px 14px; cursor: pointer; }
+  button:hover { color: var(--gold); border-color: rgba(212,169,64,.4); }
+  footer { margin-top: 3rem; padding-top: 1.5rem; border-top: .5px solid var(--rule-faint); text-align: center; font-size: .72em; font-style: italic; color: var(--ink3); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="hero-label">Abelon · The Weight of the World</span>
+  <div class="hero-title">Quest Log</div>
+  <div class="hero-rule"></div>
+  <p class="hero-intro">Everything you have on your plate, as far as you know it. These are your own notes, so some of what's written here may turn out to be wrong.</p>
+  <div class="asof">As of the night of 27th Saeleth, 21,942</div>
+  <div class="tools"><button type="button" id="open-all">Open all</button><button type="button" id="close-all">Close all</button></div>
+</div>
+
+<div class="page">
+
+  <div class="heading">Right now</div>
+
+  <details class="q urgent" open>
+    <summary><span class="qt">Blood at the Shallow Tuber</span><span class="kind main">Main · urgent</span><span class="hook">Alric Venn is dead on the floor of his private room, and you are standing over him.</span></summary>
+    <div class="body">
+      <p>You came to the lower door of the Shallow Tuber, Alric let you in himself, and Danzel told him that when you threaten the family, there are consequences. Alric drew a sword from his cane. He tried to buy Jenok off mid-fight and nearly managed it. Tenok's spear ended it.</p>
+      <span class="lbl">Where things stand</span>
+      <ul class="notes">
+        <li>Coll, Oskar's man, came through the door at the worst possible moment. Jenok has him in a grapple, and he's seen everything.</li>
+        <li>Oskar is upstairs at the bar, drinking the night away because Danzel suggested he should.</li>
+        <li>Wren is back at the stables.</li>
+      </ul>
+      <span class="lbl">Your plan</span>
+      <ul class="obj">
+        <li class="done">Kill Alric Venn</li>
+        <li>Deal with Coll</li>
+        <li>Bring Oskar down to the room and leave one of his own daggers in Alric's wound</li>
+        <li>Leave Tallowhaven tonight</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="heading">Tallowhaven</div>
+
+  <details class="q">
+    <summary><span class="qt">Seva's Commission</span><span class="kind">The Sables</span><span class="hook">Seva wanted Oskar out of the way before the final negotiations. Oskar is still breathing.</span></summary>
+    <div class="body">
+      <p>In a hidden room at the Amber Cup, Seva asked for Oskar Sternov to be gone by morning, or at least stopped from playing any part in tomorrow afternoon's final negotiations.</p>
+      <span class="lbl">Her terms</span>
+      <ul class="notes">
+        <li>100gp to anyone with Oskar's blood on their hands, less for anyone she thinks might be found out.</li>
+        <li>Don't expose the network, <i>"or worse still, make it look like Alric did it"</i>.</li>
+      </ul>
+      <span class="lbl">Objectives</span>
+      <ul class="obj">
+        <li>Stop Oskar taking part in the negotiations</li>
+        <li>See Seva in the morning, <i>"one way or the other"</i></li>
+      </ul>
+      <p class="theory">You went after Alric instead, and nobody asked Seva first. How she'll take it is anyone's guess.</p>
+    </div>
+  </details>
+
+  <details class="q">
+    <summary><span class="qt">Oskar's Contract</span><span class="kind">Danzel</span><span class="hook">Oskar hired Danzel to kill Alric. Alric is dead, just not the way Oskar pictured it.</span></summary>
+    <div class="body">
+      <p>Danzel walked into Honeywell and offered to do the job Oskar was briefing Coll on. Oskar recognised him as a Sable and hired him anyway.</p>
+      <span class="lbl">The deal</span>
+      <ul class="notes">
+        <li>200gp "danger pay", less 100gp for the two +1 daggers Danzel asked for and kept.</li>
+        <li>Oskar still owes 100gp and expects Danzel to come and find him in the morning.</li>
+        <li>Oskar watched Danzel cast a spell on him.</li>
+      </ul>
+      <span class="lbl">Objectives</span>
+      <ul class="obj">
+        <li class="done">Kill Alric Venn</li>
+        <li>Collect the remaining 100gp (if you're still in town)</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="q">
+    <summary><span class="qt">M D P</span><span class="kind">Mystery</span><span class="hook">Someone was disappointed the blockade fell, and wants to meet Oskar soon.</span></summary>
+    <div class="body">
+      <p>In Oskar's desk at Honeywell you found a note:</p>
+      <blockquote>Disappointed to hear the blockade has fallen. Must meet soon. — M D P</blockquote>
+      <span class="lbl">What you know</span>
+      <ul class="notes">
+        <li>Seva says Oskar is backed by someone unknown, rich and powerful.</li>
+        <li>Oskar told Coll he's under pressure he can't withstand.</li>
+        <li>Alric claimed to know who M D P is. He offered the name in exchange for you leaving, and you declined.</li>
+      </ul>
+      <span class="lbl">Your guesses</span>
+      <p class="theory">Morford Price, the town elder from Stillwater. Edvar Crost. Marek. Whoever it is, An thinks they're the one behind the blockade, and so behind Oskar.</p>
+    </div>
+  </details>
+
+  <details class="q">
+    <summary><span class="qt">The Everbloom Catacombs</span><span class="kind">The divine</span><span class="hook">There is something under the Everbloom Shrine, and Jenok wants into it.</span></summary>
+    <div class="body">
+      <p>Beneath the shrine to Aeron and Zareth lie catacombs nobody living has entered. Costin was a young hand under Adelina Thorncroft, a keeper with secrets who was very fond of the catacombs. She told him that if he ever grew as curious as she was, he should find her ledger.</p>
+      <span class="lbl">What you have</span>
+      <ul class="notes">
+        <li>The Shrinekeepers' Ledger, which Huw had taken from Otho. Pages have been torn out, and neither the ring nor the box appears in its list of donations.</li>
+        <li>An annotation: <i>"Door?"</i>, with the numbers 15, 6, 2, 3 and 4 written around a circle.</li>
+        <li>Costin's word that the shrine is usually deserted after about 6pm. He thinks you haven't found the ledger yet.</li>
+        <li>Costin's one request: <i>"Please don't remove without replacing. The shrine's lost enough as it is."</i></li>
+      </ul>
+      <span class="lbl">Objectives</span>
+      <ul class="obj">
+        <li>Work out what the numbers around the circle mean</li>
+        <li>Find a way into the catacombs</li>
+      </ul>
+      <p class="theory">One of the donors in the ledger is a "Garo Marro". You wonder whether Costin Marrow is family.</p>
+    </div>
+  </details>
+
+  <details class="q">
+    <summary><span class="qt">The Ring and the Box</span><span class="kind">The divine</span><span class="hook">Two relics from the Everbloom Shrine, two different gods, and one of them has answered.</span></summary>
+    <div class="body">
+      <p>The ring was Dohyuk's before it reached you; you took it from Idony after the ambush on the road. The box came to Wren from Otho. Both were taken from the Everbloom Shrine.</p>
+      <span class="lbl">What you know</span>
+      <ul class="notes">
+        <li>Costin says relics of the gods need a power source. Near one, they "talk to you slowly", and an hour of quiet contemplation will do it.</li>
+        <li>Wren attuned the box at the dry Wellspring. It unmakes whatever is shut inside it. Wren also warns: don't put your hands in.</li>
+        <li>Tenok spent the same hour with the ring and got nothing at all.</li>
+        <li>You also carry Isolde's pots and her rod, from Huw, and Mirelda's Coin, from Seva. That's four gods' worth of objects.</li>
+      </ul>
+      <span class="lbl">Objectives</span>
+      <ul class="obj">
+        <li class="done">Attune the box</li>
+        <li>Find somewhere the ring will answer</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="q">
+    <summary><span class="qt">The Dry Wellspring</span><span class="kind">Mystery</span><span class="hook">An Aeronic wellspring north of Tallowhaven, with no Aeron in it.</span></summary>
+    <div class="body">
+      <p>Costin said it should never have run dry, and that Rue would be crushed to hear it. When you went back, the ring did nothing and the box hummed. Costin was surprised to find a source there at all: no sign of Aeron, <i>"and even stranger, perhaps, that his brother is here."</i></p>
+      <p>Then something crawled out of the pit: a creature made of the same black stuff you saw in the wolves and in Arjay's blood. Fire finished it.</p>
+      <span class="lbl">Open questions</span>
+      <ul class="notes">
+        <li>Why is Zareth at a site that belongs to Aeron?</li>
+        <li>Rue and Dagny still don't know.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="q">
+    <summary><span class="qt">Otho Wickthorn</span><span class="kind">Mystery</span><span class="hook">The Threadbare Spine is half rubble, and its owner is gone.</span></summary>
+    <div class="body">
+      <p>Huw says Otho caught him with the ledger and lashed out, and the Spine came down. Huw ended up under it, at the Mercy House. Otho is nowhere to be found: no body, no trace of illusion. He has simply fled.</p>
+      <p class="theory">Your theory: Otho's habit of collecting relics, taking without replacing, may be what's making the shrine sicken. You've also wondered whether he's the real villain in all this.</p>
+    </div>
+  </details>
+
+  <div class="heading">The wider road</div>
+
+  <details class="q">
+    <summary><span class="qt">Find Dohyuk</span><span class="kind main">Main · Jenok &amp; Tenok</span><span class="hook">Your brother made it to Crossroads. He didn't write home.</span></summary>
+    <div class="body">
+      <p>Dohyuk's letter to Mira, all three pages of it, says he reached Crossroads. There he met an elf who told him relics need a live source, an Aeronic temple or wellspring, and he suspects Otho had another "student" on the same trail before him. Page two reads like a man who doesn't want his brothers chasing after him.</p>
+      <span class="lbl">Objectives</span>
+      <ul class="obj">
+        <li class="done">Read all of Dohyuk's letter</li>
+        <li>Travel to Crossroads</li>
+        <li>Find Dohyuk</li>
+      </ul>
+      <p class="theory">Foss at the Trumpet offered to run a missing-person notice for him.</p>
+    </div>
+  </details>
+
+  <details class="q">
+    <summary><span class="qt">Justice for Arjay</span><span class="kind main">Main</span><span class="hook">Arjay was murdered at the Driftwood blockade camp, and the trail went east.</span></summary>
+    <div class="body">
+      <p>You talked the Halloway crew into packing up and camped with them overnight. By morning the camp was empty and Arjay was dead. A Broken Wing sign and an arrow had been left at the scene, pointing east.</p>
+      <span class="lbl">What you know</span>
+      <ul class="notes">
+        <li>Costin says the Broken Wing is "an idea, not a club": anyone can paint the sign, and a genuine follower wouldn't murder a stranger.</li>
+        <li>Mira doubts Marek killed Arjay.</li>
+        <li>You've had your eye on Tobin from the Halloway crew since the start.</li>
+      </ul>
+      <span class="lbl">Objectives</span>
+      <ul class="obj">
+        <li>Find out who killed Arjay</li>
+        <li>Make them answer for it</li>
+      </ul>
+      <p class="theory">Jenok holds Oskar responsible, at one remove, for funding the blockade that put you all in that camp.</p>
+    </div>
+  </details>
+
+  <details class="q">
+    <summary><span class="qt">Marek Talan</span><span class="kind">Broken Wing</span><span class="hook">The preacher whose words became a sign on walls across the Reach.</span></summary>
+    <div class="body">
+      <p>Marek is a paladin of Aeron from Crossroads. He preaches that the world changed, the gods were abandoned, and worship brings them back. He exchanged heated words with Arjay. You came back to Tallowhaven meaning to confront him, and haven't yet.</p>
+      <span class="lbl">Objectives</span>
+      <ul class="obj">
+        <li>Find Marek</li>
+        <li>Ask him about Arjay</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="q">
+    <summary><span class="qt">The Sickness</span><span class="kind">Mystery</span><span class="hook">Black blood in the wolves, the bears, Arjay, and now something that walks on its own.</span></summary>
+    <div class="body">
+      <ul class="notes">
+        <li>The animals in the woods carried a black, diseased blood, and Arjay knew more about it than he let on. He was the one who suggested burning.</li>
+        <li>Crops browning and land in decline, Mira says.</li>
+        <li>The creature at the Wellspring was made of the same stuff, and it didn't like fire.</li>
+        <li>Wren's Arcana: nothing he's read says this should exist, and concentrated enough, it might become something with a will of its own.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="heading">Completed</div>
+
+  <details class="q">
+    <summary><span class="qt">The Starling</span><span class="kind done">Completed</span><span class="hook">Elbeth is home.</span></summary>
+    <div class="body"><p>Emlyn Hale and Oakstrong staged Elbeth's "kidnapping" to squeeze Seva, and the muscle they hired, Drace's crew, took her for real. You tracked her to Coppergate Stables and brought her back. Sot lived; he works at the Amber Cup now, under Morra. In thanks, Mira gave you Mirelda's Coin with Seva's blessing: free beds at any inn in the Hearthkeepers' Accord.</p></div>
+  </details>
+
+  <details class="q">
+    <summary><span class="qt">The Driftwood Blockade</span><span class="kind done">Completed</span><span class="hook">The road to Driftwood Point is open.</span></summary>
+    <div class="body"><p>Wren, posing as a Halloway, talked the crew into standing down, and Alric paid the 450gp he owed. It cost you Arjay.</p></div>
+  </details>
+
+  <details class="q">
+    <summary><span class="qt">The Shrinekeepers' Ledger</span><span class="kind done">Completed</span><span class="hook">Found, though not where you expected.</span></summary>
+    <div class="body"><p>Huw had it all along, beside his bed at the Mercy House, along with Isolde's pots and rod. He handed them over without being asked. You decided not to give the ledger to Costin.</p></div>
+  </details>
+
+  <details class="q">
+    <summary><span class="qt">Oskar's Warehouse</span><span class="kind no">Refused</span><span class="hook">You wouldn't turf out a family.</span></summary>
+    <div class="body"><p>Oskar's first job meant clearing a family out of his warehouse. You said no.</p></div>
+  </details>
+
+  <footer>Abelon — The Weight of the World · <a href="index.html">Back to the player site</a></footer>
+</div>
+
+<script>
+  document.getElementById('open-all').onclick = function () { document.querySelectorAll('details.q').forEach(function (d) { d.open = true; }); };
+  document.getElementById('close-all').onclick = function () { document.querySelectorAll('details.q').forEach(function (d) { d.open = false; }); };
+</script>
+</body>
+</html>
