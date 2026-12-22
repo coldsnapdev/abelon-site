@@ -1,562 +1,590 @@
 {
-  "currentDate": {
-    "year": 21942,
-    "month": 3,
-    "day": 27
+ "currentDate": {
+  "year": 21942,
+  "month": 3,
+  "day": 28
+ },
+ "notes": [
+  {
+   "id": "nms7qr43qtlx51",
+   "year": 21942,
+   "month": 3,
+   "day": 19,
+   "text": "The Campaign Begins. Welcome to Abelon"
   },
-  "notes": [
-    {
-      "id": "nms7qr43qtlx51",
-      "year": 21942,
-      "month": 3,
-      "day": 19,
-      "text": "The Campaign Begins. Welcome to Abelon"
-    },
-    {
-      "id": "nms7qrtff51yqf",
-      "year": 21942,
-      "month": 3,
-      "day": 19,
-      "text": "The party met at The Star and Raven where they spoke with a Vaelseer before being offered a job"
-    },
-    {
-      "id": "nms7qt00d3t8oc",
-      "year": 21942,
-      "month": 3,
-      "day": 19,
-      "text": "The job was to escort a prisoner. However, upon learning what the prisoner had done, the party sided with him, freed him and returned to the inn"
-    },
-    {
-      "id": "nms7qtvggitiku",
-      "year": 21942,
-      "month": 3,
-      "day": 19,
-      "text": "Heading to Tallowhaven, the party were accosted by another party. They overpowered their opponents with ease"
-    },
-    {
-      "id": "nms7qv39tpn1rx",
-      "year": 21942,
-      "month": 3,
-      "day": 19,
-      "text": "Following the fight, the party spoke with a courtesan accompanying their foes who gave them a ring that looked similar to the interior of a nearby wellspring"
-    },
-    {
-      "id": "nms7qxvfzw60tg",
-      "year": 21942,
-      "month": 3,
-      "day": 19,
-      "text": "Once in Tallowhaven, the party split to further different goals. One group heading to  Honeywell to meet Oskar who offered a job, the other to Alderman's Hall to meet Huw who agreed to meet tomorrow"
-    },
-    {
-      "id": "nms7r13cvw2k1g",
-      "year": 21942,
-      "month": 3,
-      "day": 20,
-      "text": "Waking up at The Amber Cup, the party met Huw who shared with Wren some mysterious Isolde artefacts"
-    },
-    {
-      "id": "nms7r18xp0q2j5",
-      "year": 21942,
-      "month": 3,
-      "day": 20,
-      "text": "The party went to clear a warehouse for Oskar. On arrival, they again sided against their employer and refused the task. They returned to Oskar to explain themselves"
-    },
-    {
-      "id": "nms7r315n4d47n",
-      "year": 21942,
-      "month": 3,
-      "day": 20,
-      "text": "They then went to meet Otho, Huw's mentor, to learn more about the artefacts. The party also learned  more about Dohyuk's journey through Tallowhaven"
-    },
-    {
-      "id": "nmt8aeqhxdmazj",
-      "year": 21942,
-      "month": 3,
-      "day": 20,
-      "text": "Wren was given a Zarethi artefact to investigate and learned that Dohyuk got the Aeronic ring from Otho"
-    },
-    {
-      "id": "nmt8ahkjvf9l0i",
-      "year": 21942,
-      "month": 3,
-      "day": 20,
-      "text": "Party asks Otho for more information on the artefacts' provenance and told to return in 2 days"
-    },
-    {
-      "id": "nmt8aiy1b6n5rn",
-      "year": 21942,
-      "month": 3,
-      "day": 20,
-      "text": "Party meets with Seva and Mira Sable and agrees to retrieve a lost necklace"
-    },
-    {
-      "id": "nmt8ajnvizyg6p",
-      "year": 21942,
-      "month": 3,
-      "day": 21,
-      "text": "Party retrieves Seva's lost necklace from Edvar Crost"
-    },
-    {
-      "id": "nmt8akp50ggf6t",
-      "year": 21942,
-      "month": 3,
-      "day": 21,
-      "text": "Party meets with Alric and agrees to take the debt collector job after all. The job is completed."
-    },
-    {
-      "id": "nmt8alnhsbxq94",
-      "year": 21942,
-      "month": 3,
-      "day": 21,
-      "text": "The party agreed with Alric to remove the blockade and find information to help Alric track who is ultimately responsible for it"
-    },
-    {
-      "id": "nmt8amot65ennw",
-      "year": 21942,
-      "month": 3,
-      "day": 22,
-      "text": "Party learns from Otho that the Aeronic ring and Zarethi box both came from the Everbloom Shrine, East of Tallowhaven"
-    },
-    {
-      "id": "nmt8anpmhup435",
-      "year": 21942,
-      "month": 3,
-      "day": 22,
-      "text": "Party ambushed by 6 humans while leaving Tallowhaven to remove blockade. Overcomes their attackers after a challenging fight"
-    },
-    {
-      "id": "nmt8aq0i8m8dbn",
-      "year": 21942,
-      "month": 3,
-      "day": 21,
-      "text": "Party encounters Marek arguing with local bard about Aeron's apparent failures and the failures or his workshippers. Arjay argues for personal accountability and Marek backs down"
-    },
-    {
-      "id": "nmube2fihhr48d",
-      "year": 21942,
-      "month": 3,
-      "day": 22,
-      "text": "As the party reaches the end of the day, they're ambushed by very unhealthy wolves. The party make short work of them."
-    },
-    {
-      "id": "nmube3164c8eed",
-      "year": 21942,
-      "month": 3,
-      "day": 23,
-      "text": "The party heads to the barricade, meets the people blocking the path and swiftly kills all but one of them"
-    },
-    {
-      "id": "nmube3qzp22rre",
-      "year": 21942,
-      "month": 3,
-      "day": 23,
-      "text": "The party questions the remaining barricader, learning that Dohyuk was beaten up there and sent back to Tallowhaven, and that there is a 'real' barricade further along the path"
-    },
-    {
-      "id": "nmube46pzufmi2",
-      "year": 21942,
-      "month": 3,
-      "day": 23,
-      "text": "They arrive at the 'real' barricade and discover it is managed by Halloway Logistics"
-    },
-    {
-      "id": "nmube4qxpc57sb",
-      "year": 21942,
-      "month": 3,
-      "day": 23,
-      "text": "Wren uses his family connection to negotiate the removal or the camp and reinstatement of the bridge"
-    },
-    {
-      "id": "nmv1c02xfhqz9a",
-      "year": 21942,
-      "month": 3,
-      "day": 24,
-      "text": "After celebrating with the Halloway crew, the party wakes to find both camps eerily silent and Arjay missing"
-    },
-    {
-      "id": "nmv1c0m3wlrk7b",
-      "year": 21942,
-      "month": 3,
-      "day": 24,
-      "text": "Arjay is found stabbed to death near the bridge, his blood black and congealed like the diseased wolves they'd fought"
-    },
-    {
-      "id": "nmv1c17dztpe2c",
-      "year": 21942,
-      "month": 3,
-      "day": 24,
-      "text": "Searching the scene, the party recovers Arjay's Aeronite ring and finds a Broken Wing symbol scored into the ground, with an arrow pointing east"
-    },
-    {
-      "id": "nmv1c1s9qbmx4d",
-      "year": 21942,
-      "month": 3,
-      "day": 24,
-      "text": "The party cremates Arjay and follows the eastward sign for an hour before the trail goes cold, forcing them to turn back"
-    },
-    {
-      "id": "nmv1c2f4jtro6e",
-      "year": 21942,
-      "month": 3,
-      "day": 24,
-      "text": "That night, three diseased bears stumble on their camp; the party abandons their tent and flees rather than fight"
-    },
-    {
-      "id": "nmv1c30km9wzif",
-      "year": 21942,
-      "month": 3,
-      "day": 25,
-      "text": "Pushing through the night without rest, the exhausted party makes it back to Tallowhaven. Wren becomes convinced the camp's silence the night Arjay died was no natural thing"
-    },
-    {
-      "id": "nmv1c3q2hclv8g",
-      "year": 21942,
-      "month": 3,
-      "day": 25,
-      "text": "In Cooper's Square, the party finds Mira distraught: a fellow Sable, Elbeth, has been taken, with a note pointing towards Emlyn Hale of the Driftwood delegation"
-    },
-    {
-      "id": "nmv1c4bfnypz1h",
-      "year": 21942,
-      "month": 3,
-      "day": 25,
-      "text": "Mira introduces Danzel, a Sable courtesan, who agrees to help investigate Elbeth's disappearance"
-    },
-    {
-      "id": "nmv1c50sqjmw3i",
-      "year": 21942,
-      "month": 3,
-      "day": 25,
-      "text": "Mira recognises the ring on Wren's hand as Dohyuk's, and recalls he seemed defeated and said he was heading east when he left it with her"
-    },
-    {
-      "id": "nmw2d14fzqtx8j",
-      "year": 21942,
-      "month": 3,
-      "day": 25,
-      "text": "The party reports the cleared blockade to Alric Venn and collects the outstanding 450 gold"
-    },
-    {
-      "id": "nmw2d1r9mhlwn9",
-      "year": 21942,
-      "month": 3,
-      "day": 25,
-      "text": "Tracking Emlyn Hale to a seedy inn, the party forces a confession: he and a fixer called Oakstrong staged Elbeth's kidnapping to extort Seva Sable"
-    },
-    {
-      "id": "nmw2d2c3rvpykq",
-      "year": 21942,
-      "month": 3,
-      "day": 25,
-      "text": "Interrogating Oakstrong, the party learns his hired muscle panicked and actually took Elbeth, holding her at Coppergate Stables"
-    },
-    {
-      "id": "nmw2d2xhwzblrm",
-      "year": 21942,
-      "month": 3,
-      "day": 25,
-      "text": "The party storms Coppergate Stables and rescues Elbeth after a hard-fought battle, killing two of her captors and capturing a third"
-    },
-    {
-      "id": "nmx3e05tgqplwn",
-      "year": 21942,
-      "month": 3,
-      "day": 25,
-      "text": "The party loots the stables, keeps the crew's two horses, and brings Elbeth and the surrendered Sot back to the Amber Cup"
-    },
-    {
-      "id": "nmx3e0pjrxkvbo",
-      "year": 21942,
-      "month": 3,
-      "day": 25,
-      "text": "Seva and Mira welcome Elbeth home; grateful for her rescue, Mira gifts Danzel Mirelda's Coin, a token of the Hearthkeepers' Accord granting the bearer free lodging across Abelon"
-    },
-    {
-      "id": "nmx3e1c4mzswfp",
-      "year": 21942,
-      "month": 3,
-      "day": 25,
-      "text": "Danzel persuades Mira to hand over the long-withheld second page of Dohyuk's letter, which suggests he has deliberately avoided writing home so his brothers won't come running"
-    },
-    {
-      "id": "nmx3e20hnqtgaq",
-      "year": 21942,
-      "month": 3,
-      "day": 25,
-      "text": "Rather than set off for Crossroads immediately, the party decides to first detour to the Everbloom Shrine, hoping to understand the ring and box Otho gave them"
-    },
-    {
-      "id": "nmx3e2vlpfuhbr",
-      "year": 21942,
-      "month": 3,
-      "day": 25,
-      "text": "At the Amber Cup, Morra tells the party the Broken Wing has no hideout and no club, just an idea some people attach themselves to"
-    },
-    {
-      "id": "nmz0cart00fix1",
-      "year": 21942,
-      "month": 3,
-      "day": 26,
-      "text": "In Cooper's Square, Danzel joins the performer Pen to lift the crowd. The party buys a second-hand cart, finds the horses' saddles at the stables and names the horses Vernon and Mingyu"
-    },
-    {
-      "id": "nmx3e3gysrvjcs",
-      "year": 21942,
-      "month": 3,
-      "day": 26,
-      "text": "Leaving Tallowhaven, the party reaches the Everbloom Shrine and finds it visibly dying — the ground, air and plant life all touched by an unnatural stillness"
-    },
-    {
-      "id": "nmx3e45dtwkmdt",
-      "year": 21942,
-      "month": 3,
-      "day": 26,
-      "text": "At the shrine, an elf named Costin Marrow reveals himself as a follower of the Broken Wing and explains its real philosophy: that one must replace what is taken, and that many who invoke it for violence are not true believers"
-    },
-    {
-      "id": "nmx3e4xqkxaneu",
-      "year": 21942,
-      "month": 3,
-      "day": 26,
-      "text": "Costin tells the party the shrine's real power has always lain in the catacombs beneath it, and that Otho has a ledger once kept by past shrinekeepers. Bring it back, he says, and the power they seek may be theirs"
-    },
-    {
-      "id": "nmx3e5ir1yboev",
-      "year": 21942,
-      "month": 3,
-      "day": 26,
-      "text": "Uneasy about aiding anything connected to the Broken Wing, but curious what it might reveal, the party agrees to retrieve the ledger from Otho and heads back toward Tallowhaven"
-    },
-    {
-      "id": "nmy4f06ztqrawn",
-      "year": 21942,
-      "month": 3,
-      "day": 26,
-      "text": "Returning to Tallowhaven, the party finds the Threadbare Spine, Otho's magic shop, destroyed by an explosion"
-    },
-    {
-      "id": "nmy4f0r1hbwylx",
-      "year": 21942,
-      "month": 3,
-      "day": 26,
-      "text": "Searching the wreckage, the party finds blood and ransacked cabinets, and traces Otho's young assistant Huw to Sorastra's Rest, Tallowhaven's infirmary"
-    },
-    {
-      "id": "nmy4f1c8qxzvfb",
-      "year": 21942,
-      "month": 3,
-      "day": 26,
-      "text": "Huw admits he had taken the Shrinekeepers' Ledger himself and hidden it when Otho came looking; Otho attacked him and the shop came down. Huw hands the ledger, Isolde's pigments and the rod to the party, and Otho is nowhere to be found"
-    },
-    {
-      "id": "nmy4f1xk5dcp9r",
-      "year": 21942,
-      "month": 3,
-      "day": 26,
-      "text": "A further search of the ruins turns up intact potions and spell scrolls, but no further trace of Otho"
-    },
-    {
-      "id": "nmy4f2hqzwjumf",
-      "year": 21942,
-      "month": 3,
-      "day": 26,
-      "text": "Studying the ledger, the party finds no record of their ring or box, many torn-out pages, and numbers written around the shrine's sigil"
-    },
-    {
-      "id": "nmz0spine0dec1",
-      "year": 21942,
-      "month": 3,
-      "day": 26,
-      "text": "With the trail gone cold, the party resolves to stop chasing the ledger and set out for Crossroads in the morning"
-    },
-    {
-      "id": "nmz0spine0foss",
-      "year": 21942,
-      "month": 3,
-      "day": 26,
-      "text": "At the Amber Cup, Tenok meets Foss, editor of the Trumpet, who tells him of the Tradesmasters scandal and offers to run a notice about Dohyuk"
-    },
-    {
-      "id": "nmy4f36v8tkysj",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "Over breakfast, Seva and Alric Venn separately ask the party to meet them at seven that evening, at the Amber Cup and the Shallow Tuber"
-    },
-    {
-      "id": "nmy4f3sxk9vmho",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "Testing the ring and box at the dried Wellspring again finds no trace of Aeron, yet the faintest trace of Zareth, which has no reason to be there"
-    },
-    {
-      "id": "nn05costin01",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "Costin finds the party at the Wellspring and explains that relics wake when kept near a god's source; he wants nothing from them but that nothing more be taken from the shrine without being replaced"
-    },
-    {
-      "id": "nn05attune01",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "Wren attunes to the box and learns it unmakes whatever is shut inside it, but the hand he put inside it now carries the Rot; Tenok's hour with Dohyuk's ring brings nothing"
-    },
-    {
-      "id": "nn05skulk01",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "A creature of black ooze, like the stuff in Arjay's blood and the wolves, climbs out of the Wellspring's pit and attacks"
-    },
-    {
-      "id": "nn06fire01",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "Wren's fire bolt destroys the creature from the Wellspring pit; whatever it is, it does not like fire"
-    },
-    {
-      "id": "nn06seva01",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "At the Amber Cup, Seva asks the party to stop Oskar Sternov reaching tomorrow's final negotiations, offering a hundred gold to anyone with his blood on their hands"
-    },
-    {
-      "id": "nn06alric1",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "At the Shallow Tuber, Alric Venn asks the party to kill Seva Sable, offering rare spells, introductions to powerful wizards or access to the Grandest Library in Abelon"
-    },
-    {
-      "id": "nn06oskar1",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "At Honeywell the party overhears Oskar ordering Alric's death. Danzel takes the job himself, along with two of Oskar's enchanted daggers, and sends Oskar off to drink the night away"
-    },
-    {
-      "id": "nn06mdp001",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "In Oskar's desk, a note: \"Disappointed to hear the blockade has fallen. Must meet soon. M D P\""
-    },
-    {
-      "id": "nn06venn01",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "The party confronts Alric Venn at the Shallow Tuber and kills him; Oskar's man Coll walks in on it, and Jenok seizes him"
-    },
-    {
-      "id": "nn07coll01",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "Coll tries to flee the Shallow Tuber and dies in the doorway"
-    },
-    {
-      "id": "nn07frame1",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "Danzel, in disguise, fetches the drunk Oskar to the room where the bodies lie and puts him to sleep there, one of his own daggers in Alric's chest and the other in his hand. Tam watches the others leave"
-    },
-    {
-      "id": "nn07wren01",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "At Coppergate Stables, Wren is gone. His note says he can't be party to the killings, that he'll keep looking for Dohyuk, and that no one should put any part of themselves in the box. He leaves the relics behind"
-    },
-    {
-      "id": "nn07kal001",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "The party leaves Tallowhaven for good that night. On the road east a young elf named Kal jumps onto the back of the cart; he's from Millrun and in a hurry to leave too"
-    },
-    {
-      "id": "nn07attn01",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "At the empty Everbloom Shrine, Tenok attunes to the Quietus Box. The ring warms in An's hands for the first time, faintly"
-    },
-    {
-      "id": "nn07door01",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "Danzel picks the lock on the hatch, and Kal traces the diamond on the stone door below. It opens onto the Everbloom catacombs"
-    },
-    {
-      "id": "nn07pages1",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "In the catacombs, the party finds pages of Adelina Thorncroft's notes on the Rot: what it is, how it is resisted, and the six stages it passes through"
-    },
-    {
-      "id": "nn07tablet",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "Two sarcophagi hold the same stone prayer, \"By their service I am renewed\". On the deeper one, the line has been scratched out: \"By their absence I am undone\""
-    },
-    {
-      "id": "nn08beast1",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "On the third floor of the Everbloom catacombs, Jenok prises open a sarcophagus and a Rot Beast pours out. Jenok and An kill it, but both come away carrying the Rot"
-    },
-    {
-      "id": "nn08skulk1",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "Across the floor, Tenok forces a door onto a room overgrown with Rot and two Rot Skulkers, and shuts it again"
-    },
-    {
-      "id": "nn08cog001",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "Kal's Mage Hand fishes a cog out of a Rot basin to fix the geared door. Behind it, a chest of coins and gems, and a note from someone who went down before: what happens past the sixth stage"
-    },
-    {
-      "id": "nn08floor4",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "The party descends to the fourth floor together. A dead adventurer lies at the foot of the stairs, and An's ring is throbbing"
-    },
-    {
-      "id": "nn09cure01",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "In the lowest hall of the catacombs, An's healing drives the Rot out of Jenok and himself. A pinch of salt from the dead adventurer's pack unmakes the Rot, and clears the sealed door"
-    },
-    {
-      "id": "nn09relic1",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "An sits with the ring and Jenok with a pendant Kal stole from Edvar Crost. Behind the altar door, the party finds the Officiant's Stole and hidden doors"
-    },
-    {
-      "id": "nn09bloom1",
-      "year": 21942,
-      "month": 3,
-      "day": 27,
-      "text": "In a great chamber with a lake of Rot, the party finds the Everbloom. The Rot rises into a Monstrosity; An and Jenok attune their relics mid-fight, and the creature, badly hurt, sinks back into the lake"
-    }
-  ]
+  {
+   "id": "nms7qrtff51yqf",
+   "year": 21942,
+   "month": 3,
+   "day": 19,
+   "text": "The party met at The Star and Raven where they spoke with a Vaelseer before being offered a job"
+  },
+  {
+   "id": "nms7qt00d3t8oc",
+   "year": 21942,
+   "month": 3,
+   "day": 19,
+   "text": "The job was to escort a prisoner. However, upon learning what the prisoner had done, the party sided with him, freed him and returned to the inn"
+  },
+  {
+   "id": "nms7qtvggitiku",
+   "year": 21942,
+   "month": 3,
+   "day": 19,
+   "text": "Heading to Tallowhaven, the party were accosted by another party. They overpowered their opponents with ease"
+  },
+  {
+   "id": "nms7qv39tpn1rx",
+   "year": 21942,
+   "month": 3,
+   "day": 19,
+   "text": "Following the fight, the party spoke with a courtesan accompanying their foes who gave them a ring that looked similar to the interior of a nearby wellspring"
+  },
+  {
+   "id": "nms7qxvfzw60tg",
+   "year": 21942,
+   "month": 3,
+   "day": 19,
+   "text": "Once in Tallowhaven, the party split to further different goals. One group heading to  Honeywell to meet Oskar who offered a job, the other to Alderman's Hall to meet Huw who agreed to meet tomorrow"
+  },
+  {
+   "id": "nms7r13cvw2k1g",
+   "year": 21942,
+   "month": 3,
+   "day": 20,
+   "text": "Waking up at The Amber Cup, the party met Huw who shared with Wren some mysterious Isolde artefacts"
+  },
+  {
+   "id": "nms7r18xp0q2j5",
+   "year": 21942,
+   "month": 3,
+   "day": 20,
+   "text": "The party went to clear a warehouse for Oskar. On arrival, they again sided against their employer and refused the task. They returned to Oskar to explain themselves"
+  },
+  {
+   "id": "nms7r315n4d47n",
+   "year": 21942,
+   "month": 3,
+   "day": 20,
+   "text": "They then went to meet Otho, Huw's mentor, to learn more about the artefacts. The party also learned  more about Dohyuk's journey through Tallowhaven"
+  },
+  {
+   "id": "nmt8aeqhxdmazj",
+   "year": 21942,
+   "month": 3,
+   "day": 20,
+   "text": "Wren was given a Zarethi artefact to investigate and learned that Dohyuk got the Aeronic ring from Otho"
+  },
+  {
+   "id": "nmt8ahkjvf9l0i",
+   "year": 21942,
+   "month": 3,
+   "day": 20,
+   "text": "Party asks Otho for more information on the artefacts' provenance and told to return in 2 days"
+  },
+  {
+   "id": "nmt8aiy1b6n5rn",
+   "year": 21942,
+   "month": 3,
+   "day": 20,
+   "text": "Party meets with Seva and Mira Sable and agrees to retrieve a lost necklace"
+  },
+  {
+   "id": "nmt8ajnvizyg6p",
+   "year": 21942,
+   "month": 3,
+   "day": 21,
+   "text": "Party retrieves Seva's lost necklace from Edvar Crost"
+  },
+  {
+   "id": "nmt8akp50ggf6t",
+   "year": 21942,
+   "month": 3,
+   "day": 21,
+   "text": "Party meets with Alric and agrees to take the debt collector job after all. The job is completed."
+  },
+  {
+   "id": "nmt8alnhsbxq94",
+   "year": 21942,
+   "month": 3,
+   "day": 21,
+   "text": "The party agreed with Alric to remove the blockade and find information to help Alric track who is ultimately responsible for it"
+  },
+  {
+   "id": "nmt8amot65ennw",
+   "year": 21942,
+   "month": 3,
+   "day": 22,
+   "text": "Party learns from Otho that the Aeronic ring and Zarethi box both came from the Everbloom Shrine, East of Tallowhaven"
+  },
+  {
+   "id": "nmt8anpmhup435",
+   "year": 21942,
+   "month": 3,
+   "day": 22,
+   "text": "Party ambushed by 6 humans while leaving Tallowhaven to remove blockade. Overcomes their attackers after a challenging fight"
+  },
+  {
+   "id": "nmt8aq0i8m8dbn",
+   "year": 21942,
+   "month": 3,
+   "day": 21,
+   "text": "Party encounters Marek arguing with local bard about Aeron's apparent failures and the failures or his workshippers. Arjay argues for personal accountability and Marek backs down"
+  },
+  {
+   "id": "nmube2fihhr48d",
+   "year": 21942,
+   "month": 3,
+   "day": 22,
+   "text": "As the party reaches the end of the day, they're ambushed by very unhealthy wolves. The party make short work of them."
+  },
+  {
+   "id": "nmube3164c8eed",
+   "year": 21942,
+   "month": 3,
+   "day": 23,
+   "text": "The party heads to the barricade, meets the people blocking the path and swiftly kills all but one of them"
+  },
+  {
+   "id": "nmube3qzp22rre",
+   "year": 21942,
+   "month": 3,
+   "day": 23,
+   "text": "The party questions the remaining barricader, learning that Dohyuk was beaten up there and sent back to Tallowhaven, and that there is a 'real' barricade further along the path"
+  },
+  {
+   "id": "nmube46pzufmi2",
+   "year": 21942,
+   "month": 3,
+   "day": 23,
+   "text": "They arrive at the 'real' barricade and discover it is managed by Halloway Logistics"
+  },
+  {
+   "id": "nmube4qxpc57sb",
+   "year": 21942,
+   "month": 3,
+   "day": 23,
+   "text": "Wren uses his family connection to negotiate the removal or the camp and reinstatement of the bridge"
+  },
+  {
+   "id": "nmv1c02xfhqz9a",
+   "year": 21942,
+   "month": 3,
+   "day": 24,
+   "text": "After celebrating with the Halloway crew, the party wakes to find both camps eerily silent and Arjay missing"
+  },
+  {
+   "id": "nmv1c0m3wlrk7b",
+   "year": 21942,
+   "month": 3,
+   "day": 24,
+   "text": "Arjay is found stabbed to death near the bridge, his blood black and congealed like the diseased wolves they'd fought"
+  },
+  {
+   "id": "nmv1c17dztpe2c",
+   "year": 21942,
+   "month": 3,
+   "day": 24,
+   "text": "Searching the scene, the party recovers Arjay's Aeronite ring and finds a Broken Wing symbol scored into the ground, with an arrow pointing east"
+  },
+  {
+   "id": "nmv1c1s9qbmx4d",
+   "year": 21942,
+   "month": 3,
+   "day": 24,
+   "text": "The party cremates Arjay and follows the eastward sign for an hour before the trail goes cold, forcing them to turn back"
+  },
+  {
+   "id": "nmv1c2f4jtro6e",
+   "year": 21942,
+   "month": 3,
+   "day": 24,
+   "text": "That night, three diseased bears stumble on their camp; the party abandons their tent and flees rather than fight"
+  },
+  {
+   "id": "nmv1c30km9wzif",
+   "year": 21942,
+   "month": 3,
+   "day": 25,
+   "text": "Pushing through the night without rest, the exhausted party makes it back to Tallowhaven. Wren becomes convinced the camp's silence the night Arjay died was no natural thing"
+  },
+  {
+   "id": "nmv1c3q2hclv8g",
+   "year": 21942,
+   "month": 3,
+   "day": 25,
+   "text": "In Cooper's Square, the party finds Mira distraught: a fellow Sable, Elbeth, has been taken, with a note pointing towards Emlyn Hale of the Driftwood delegation"
+  },
+  {
+   "id": "nmv1c4bfnypz1h",
+   "year": 21942,
+   "month": 3,
+   "day": 25,
+   "text": "Mira introduces Danzel, a Sable courtesan, who agrees to help investigate Elbeth's disappearance"
+  },
+  {
+   "id": "nmv1c50sqjmw3i",
+   "year": 21942,
+   "month": 3,
+   "day": 25,
+   "text": "Mira recognises the ring on Wren's hand as Dohyuk's, and recalls he seemed defeated and said he was heading east when he left it with her"
+  },
+  {
+   "id": "nmw2d14fzqtx8j",
+   "year": 21942,
+   "month": 3,
+   "day": 25,
+   "text": "The party reports the cleared blockade to Alric Venn and collects the outstanding 450 gold"
+  },
+  {
+   "id": "nmw2d1r9mhlwn9",
+   "year": 21942,
+   "month": 3,
+   "day": 25,
+   "text": "Tracking Emlyn Hale to a seedy inn, the party forces a confession: he and a fixer called Oakstrong staged Elbeth's kidnapping to extort Seva Sable"
+  },
+  {
+   "id": "nmw2d2c3rvpykq",
+   "year": 21942,
+   "month": 3,
+   "day": 25,
+   "text": "Interrogating Oakstrong, the party learns his hired muscle panicked and actually took Elbeth, holding her at Coppergate Stables"
+  },
+  {
+   "id": "nmw2d2xhwzblrm",
+   "year": 21942,
+   "month": 3,
+   "day": 25,
+   "text": "The party storms Coppergate Stables and rescues Elbeth after a hard-fought battle, killing two of her captors and capturing a third"
+  },
+  {
+   "id": "nmx3e05tgqplwn",
+   "year": 21942,
+   "month": 3,
+   "day": 25,
+   "text": "The party loots the stables, keeps the crew's two horses, and brings Elbeth and the surrendered Sot back to the Amber Cup"
+  },
+  {
+   "id": "nmx3e0pjrxkvbo",
+   "year": 21942,
+   "month": 3,
+   "day": 25,
+   "text": "Seva and Mira welcome Elbeth home; grateful for her rescue, Mira gifts Danzel Mirelda's Coin, a token of the Hearthkeepers' Accord granting the bearer free lodging across Abelon"
+  },
+  {
+   "id": "nmx3e1c4mzswfp",
+   "year": 21942,
+   "month": 3,
+   "day": 25,
+   "text": "Danzel persuades Mira to hand over the long-withheld second page of Dohyuk's letter, which suggests he has deliberately avoided writing home so his brothers won't come running"
+  },
+  {
+   "id": "nmx3e20hnqtgaq",
+   "year": 21942,
+   "month": 3,
+   "day": 25,
+   "text": "Rather than set off for Crossroads immediately, the party decides to first detour to the Everbloom Shrine, hoping to understand the ring and box Otho gave them"
+  },
+  {
+   "id": "nmx3e2vlpfuhbr",
+   "year": 21942,
+   "month": 3,
+   "day": 25,
+   "text": "At the Amber Cup, Morra tells the party the Broken Wing has no hideout and no club, just an idea some people attach themselves to"
+  },
+  {
+   "id": "nmz0cart00fix1",
+   "year": 21942,
+   "month": 3,
+   "day": 26,
+   "text": "In Cooper's Square, Danzel joins the performer Pen to lift the crowd. The party buys a second-hand cart, finds the horses' saddles at the stables and names the horses Vernon and Mingyu"
+  },
+  {
+   "id": "nmx3e3gysrvjcs",
+   "year": 21942,
+   "month": 3,
+   "day": 26,
+   "text": "Leaving Tallowhaven, the party reaches the Everbloom Shrine and finds it visibly dying — the ground, air and plant life all touched by an unnatural stillness"
+  },
+  {
+   "id": "nmx3e45dtwkmdt",
+   "year": 21942,
+   "month": 3,
+   "day": 26,
+   "text": "At the shrine, an elf named Costin Marrow reveals himself as a follower of the Broken Wing and explains its real philosophy: that one must replace what is taken, and that many who invoke it for violence are not true believers"
+  },
+  {
+   "id": "nmx3e4xqkxaneu",
+   "year": 21942,
+   "month": 3,
+   "day": 26,
+   "text": "Costin tells the party the shrine's real power has always lain in the catacombs beneath it, and that Otho has a ledger once kept by past shrinekeepers. Bring it back, he says, and the power they seek may be theirs"
+  },
+  {
+   "id": "nmx3e5ir1yboev",
+   "year": 21942,
+   "month": 3,
+   "day": 26,
+   "text": "Uneasy about aiding anything connected to the Broken Wing, but curious what it might reveal, the party agrees to retrieve the ledger from Otho and heads back toward Tallowhaven"
+  },
+  {
+   "id": "nmy4f06ztqrawn",
+   "year": 21942,
+   "month": 3,
+   "day": 26,
+   "text": "Returning to Tallowhaven, the party finds the Threadbare Spine, Otho's magic shop, destroyed by an explosion"
+  },
+  {
+   "id": "nmy4f0r1hbwylx",
+   "year": 21942,
+   "month": 3,
+   "day": 26,
+   "text": "Searching the wreckage, the party finds blood and ransacked cabinets, and traces Otho's young assistant Huw to Sorastra's Rest, Tallowhaven's infirmary"
+  },
+  {
+   "id": "nmy4f1c8qxzvfb",
+   "year": 21942,
+   "month": 3,
+   "day": 26,
+   "text": "Huw admits he had taken the Shrinekeepers' Ledger himself and hidden it when Otho came looking; Otho attacked him and the shop came down. Huw hands the ledger, Isolde's pigments and the rod to the party, and Otho is nowhere to be found"
+  },
+  {
+   "id": "nmy4f1xk5dcp9r",
+   "year": 21942,
+   "month": 3,
+   "day": 26,
+   "text": "A further search of the ruins turns up intact potions and spell scrolls, but no further trace of Otho"
+  },
+  {
+   "id": "nmy4f2hqzwjumf",
+   "year": 21942,
+   "month": 3,
+   "day": 26,
+   "text": "Studying the ledger, the party finds no record of their ring or box, many torn-out pages, and numbers written around the shrine's sigil"
+  },
+  {
+   "id": "nmz0spine0dec1",
+   "year": 21942,
+   "month": 3,
+   "day": 26,
+   "text": "With the trail gone cold, the party resolves to stop chasing the ledger and set out for Crossroads in the morning"
+  },
+  {
+   "id": "nmz0spine0foss",
+   "year": 21942,
+   "month": 3,
+   "day": 26,
+   "text": "At the Amber Cup, Tenok meets Foss, editor of the Trumpet, who tells him of the Tradesmasters scandal and offers to run a notice about Dohyuk"
+  },
+  {
+   "id": "nmy4f36v8tkysj",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "Over breakfast, Seva and Alric Venn separately ask the party to meet them at seven that evening, at the Amber Cup and the Shallow Tuber"
+  },
+  {
+   "id": "nmy4f3sxk9vmho",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "Testing the ring and box at the dried Wellspring again finds no trace of Aeron, yet the faintest trace of Zareth, which has no reason to be there"
+  },
+  {
+   "id": "nn05costin01",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "Costin finds the party at the Wellspring and explains that relics wake when kept near a god's source; he wants nothing from them but that nothing more be taken from the shrine without being replaced"
+  },
+  {
+   "id": "nn05attune01",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "Wren attunes to the box and learns it unmakes whatever is shut inside it, but the hand he put inside it now carries the Rot; Tenok's hour with Dohyuk's ring brings nothing"
+  },
+  {
+   "id": "nn05skulk01",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "A creature of black ooze, like the stuff in Arjay's blood and the wolves, climbs out of the Wellspring's pit and attacks"
+  },
+  {
+   "id": "nn06fire01",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "Wren's fire bolt destroys the creature from the Wellspring pit; whatever it is, it does not like fire"
+  },
+  {
+   "id": "nn06seva01",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "At the Amber Cup, Seva asks the party to stop Oskar Sternov reaching tomorrow's final negotiations, offering a hundred gold to anyone with his blood on their hands"
+  },
+  {
+   "id": "nn06alric1",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "At the Shallow Tuber, Alric Venn asks the party to kill Seva Sable, offering rare spells, introductions to powerful wizards or access to the Grandest Library in Abelon"
+  },
+  {
+   "id": "nn06oskar1",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "At Honeywell the party overhears Oskar ordering Alric's death. Danzel takes the job himself, along with two of Oskar's enchanted daggers, and sends Oskar off to drink the night away"
+  },
+  {
+   "id": "nn06mdp001",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "In Oskar's desk, a note: \"Disappointed to hear the blockade has fallen. Must meet soon. M D P\""
+  },
+  {
+   "id": "nn06venn01",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "The party confronts Alric Venn at the Shallow Tuber and kills him; Oskar's man Coll walks in on it, and Jenok seizes him"
+  },
+  {
+   "id": "nn07coll01",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "Coll tries to flee the Shallow Tuber and dies in the doorway"
+  },
+  {
+   "id": "nn07frame1",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "Danzel, in disguise, fetches the drunk Oskar to the room where the bodies lie and puts him to sleep there, one of his own daggers in Alric's chest and the other in his hand. Tam watches the others leave"
+  },
+  {
+   "id": "nn07wren01",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "At Coppergate Stables, Wren is gone. His note says he can't be party to the killings, that he'll keep looking for Dohyuk, and that no one should put any part of themselves in the box. He leaves the relics behind"
+  },
+  {
+   "id": "nn07kal001",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "The party leaves Tallowhaven for good that night. On the road east a young elf named Kal jumps onto the back of the cart; he's from Millrun and in a hurry to leave too"
+  },
+  {
+   "id": "nn07attn01",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "At the empty Everbloom Shrine, Tenok attunes to the Quietus Box. The ring warms in An's hands for the first time, faintly"
+  },
+  {
+   "id": "nn07door01",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "Danzel picks the lock on the hatch, and Kal traces the diamond on the stone door below. It opens onto the Everbloom catacombs"
+  },
+  {
+   "id": "nn07pages1",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "In the catacombs, the party finds pages of Adelina Thorncroft's notes on the Rot: what it is, how it is resisted, and the six stages it passes through"
+  },
+  {
+   "id": "nn07tablet",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "Two sarcophagi hold the same stone prayer, \"By their service I am renewed\". On the deeper one, the line has been scratched out: \"By their absence I am undone\""
+  },
+  {
+   "id": "nn08beast1",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "On the third floor of the Everbloom catacombs, Jenok prises open a sarcophagus and a Rot Beast pours out. Jenok and An kill it, but both come away carrying the Rot"
+  },
+  {
+   "id": "nn08skulk1",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "Across the floor, Tenok forces a door onto a room overgrown with Rot and two Rot Skulkers, and shuts it again"
+  },
+  {
+   "id": "nn08cog001",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "Kal's Mage Hand fishes a cog out of a Rot basin to fix the geared door. Behind it, a chest of coins and gems, and a note from someone who went down before: what happens past the sixth stage"
+  },
+  {
+   "id": "nn08floor4",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "The party descends to the fourth floor together. A dead adventurer lies at the foot of the stairs, and An's ring is throbbing"
+  },
+  {
+   "id": "nn09cure01",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "In the lowest hall of the catacombs, An's healing drives the Rot out of Jenok and himself. A pinch of salt from the dead adventurer's pack unmakes the Rot, and clears the sealed door"
+  },
+  {
+   "id": "nn09relic1",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "An sits with the ring and Jenok with a pendant Kal stole from Edvar Crost. Behind the altar door, the party finds the Officiant's Stole and hidden doors"
+  },
+  {
+   "id": "nn09bloom1",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "In a great chamber with a lake of Rot, the party finds the Everbloom. The Rot rises into a Monstrosity; An and Jenok attune their relics mid-fight, and the creature, badly hurt, sinks back into the lake"
+  },
+  {
+   "id": "nn10fight1",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "Ten more Rot creatures climb out of the lake. Tenok picks a petal from the Everbloom. The Monstrosity rises again and drops Jenok; Danzel's Healing Word brings him back, and Tenok's spear finishes it. Everything it made seeps back into the lake"
+  },
+  {
+   "id": "nn10bloom1",
+   "year": 21942,
+   "month": 3,
+   "day": 27,
+   "text": "The party takes four of the Everbloom's five petals and leaves one. Danzel attunes to the Officiant's Stole"
+  },
+  {
+   "id": "nn10otho01",
+   "year": 21942,
+   "month": 3,
+   "day": 28,
+   "text": "Before dawn, a spiral stair brings the party out beside the Everbloom Shrine. Otho Wickthorn, invisible, is carrying away the body of a young man; Jenok catches him. He asks for help taking the boy to Tallowhaven, is refused, and leaves"
+  },
+  {
+   "id": "nn10east01",
+   "year": 21942,
+   "month": 3,
+   "day": 28,
+   "text": "The party sets out east for Crossroads"
+  }
+ ]
 }
