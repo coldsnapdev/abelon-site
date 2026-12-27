@@ -1,0 +1,70 @@
+// Saves a party member's portrait or avatar into the abelon-site repo.
+// Needs two Netlify environment variables (never in the repo):
+//   GITHUB_TOKEN  fine-grained token, Contents: read and write, abelon-site only
+//   PARTY_KEYS    JSON of passcodes, e.g. {"jenok":"...","tenok":"...","dm":"..."}
+//                 "dm" may upload for any character.
+const REPO = "coldsnapdev/abelon-site";
+const BRANCH = "main";
+const KINDS = { portrait: "portrait.jpg", avatar: "avatar.png" };
+const MAX_BYTES = 3 * 1024 * 1024;
+
+const json = (status, body) =>
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+
+export default async (req) => {
+  if (req.method !== "POST") return json(405, { error: "POST only" });
+  const token = process.env.GITHUB_TOKEN;
+  let keys;
+  try { keys = JSON.parse(process.env.PARTY_KEYS || "{}"); } catch { keys = {}; }
+  if (!token || !Object.keys(keys).length) return json(500, { error: "Uploads aren't set up yet. Ask Simon." });
+
+  let body;
+  try { body = await req.json(); } catch { return json(400, { error: "Bad request" }); }
+  const slug = String(body.character || "");
+  const kind = String(body.kind || "");
+  const pass = String(body.passcode || "");
+  if (!/^[a-z0-9-]{1,32}$/.test(slug) || !(slug in keys) || slug === "dm") return json(400, { error: "Unknown character" });
+  if (!KINDS[kind]) return json(400, { error: "Unknown image type" });
+  const okPass = (pass && pass === keys[slug]) || (keys.dm && pass === keys.dm);
+  if (!okPass) return json(403, { error: "Wrong passcode" });
+
+  const b64 = String(body.image || "").replace(/^data:[^,]*,/, "");
+  let bytes;
+  try { bytes = Buffer.from(b64, "base64"); } catch { return json(400, { error: "Bad image" }); }
+  if (!bytes.length || bytes.length > MAX_BYTES) return json(413, { error: "Image too large" });
+  const isJpeg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  const isPng = bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  if ((kind === "portrait" && !isJpeg) || (kind === "avatar" && !isPng)) return json(400, { error: "Bad image" });
+
+  const path = `party/${slug}/${KINDS[kind]}`;
+  const api = `https://api.github.com/repos/${REPO}/contents/${path}`;
+  const headers = {
+    authorization: `Bearer ${token}`,
+    accept: "application/vnd.github+json",
+    "x-github-api-version": "2022-11-28",
+    "user-agent": "abelon-party-upload",
+  };
+  let sha;
+  const cur = await fetch(`${api}?ref=${BRANCH}`, { headers });
+  if (cur.ok) sha = (await cur.json()).sha;
+  else if (cur.status !== 404) return json(502, { error: "Couldn't reach GitHub" });
+
+  const who = pass === keys[slug] ? slug : "dm";
+  const put = await fetch(api, {
+    method: "PUT",
+    headers: { ...headers, "content-type": "application/json" },
+    body: JSON.stringify({
+      message: `Party: ${slug} ${kind} (uploaded by ${who})`,
+      content: bytes.toString("base64"),
+      branch: BRANCH,
+      ...(sha ? { sha } : {}),
+    }),
+  });
+  if (!put.ok) return json(502, { error: "Couldn't save to GitHub" });
+  const out = await put.json();
+  const v = (out.content && out.content.sha || "").slice(0, 8);
+  const site = new URL(req.url).origin;
+  return json(200, { ok: true, url: `${site}/${path}`, versioned: `${site}/${path}?v=${v}` });
+};
+
+export const config = { path: "/api/party-upload" };
