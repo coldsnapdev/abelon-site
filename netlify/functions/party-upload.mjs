@@ -23,10 +23,17 @@ export default async (req) => {
   const slug = String(body.character || "");
   const kind = String(body.kind || "");
   const pass = String(body.passcode || "");
-  if (!/^[a-z0-9-]{1,32}$/.test(slug) || !(slug in keys) || slug === "dm") return json(400, { error: "Unknown character" });
+  // "satchel": Simon's own characters from other games. Any name, DM passcode only.
+  const satchel = body.collection === "satchel";
   if (!KINDS[kind]) return json(400, { error: "Unknown image type" });
-  const okPass = (pass && pass === keys[slug]) || (keys.dm && pass === keys.dm);
-  if (!okPass) return json(403, { error: "Wrong passcode" });
+  if (satchel) {
+    if (!/^[a-z0-9-]{1,40}$/.test(slug)) return json(400, { error: "Use letters, numbers and dashes for the name" });
+    if (!keys.dm || pass !== keys.dm) return json(403, { error: "Wrong passcode" });
+  } else {
+    if (!/^[a-z0-9-]{1,32}$/.test(slug) || !(slug in keys) || slug === "dm") return json(400, { error: "Unknown character" });
+    const okPass = (pass && pass === keys[slug]) || (keys.dm && pass === keys.dm);
+    if (!okPass) return json(403, { error: "Wrong passcode" });
+  }
 
   const b64 = String(body.image || "").replace(/^data:[^,]*,/, "");
   let bytes;
@@ -36,7 +43,7 @@ export default async (req) => {
   const isPng = bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
   if ((kind === "portrait" && !isJpeg) || (kind === "avatar" && !isPng)) return json(400, { error: "Bad image" });
 
-  const path = `party/${slug}/${KINDS[kind]}`;
+  const path = `${satchel ? "satchel" : "party"}/${slug}/${KINDS[kind]}`;
   const api = `https://api.github.com/repos/${REPO}/contents/${path}`;
   const headers = {
     authorization: `Bearer ${token}`,
@@ -49,12 +56,12 @@ export default async (req) => {
   if (cur.ok) sha = (await cur.json()).sha;
   else if (cur.status !== 404) return json(502, { error: "Couldn't reach GitHub" });
 
-  const who = pass === keys[slug] ? slug : "dm";
+  const who = !satchel && pass === keys[slug] ? slug : "dm";
   const put = await fetch(api, {
     method: "PUT",
     headers: { ...headers, "content-type": "application/json" },
     body: JSON.stringify({
-      message: `Party: ${slug} ${kind} (uploaded by ${who})`,
+      message: `${satchel ? "Satchel" : "Party"}: ${slug} ${kind} (uploaded by ${who})`,
       content: bytes.toString("base64"),
       branch: BRANCH,
       ...(sha ? { sha } : {}),

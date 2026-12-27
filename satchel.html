@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satchel</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&display=swap');
+  :root{--bg:#1a1208;--bg2:#241a0e;--bg3:#2e2010;--ink:#e8d9bc;--ink2:#c4a882;--ink3:#8a7a65;--gold:#d4a940;--rule:#5a4a38;--rule-faint:rgba(90,74,56,.4);--card-bg:rgba(36,26,14,.8);--card-border:rgba(196,168,130,.2);--teal:#5DCAA5;--pink:#ED93B1;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);background-image:radial-gradient(ellipse at 20% 10%,rgba(60,40,15,.6) 0%,transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(15,10,5,.8) 0%,transparent 60%);color:var(--ink);font-family:'Crimson Pro',Georgia,serif;font-size:18px;line-height:1.6;min-height:100vh;padding:0 0 4rem;}
+  .hero{text-align:center;padding:3rem 2rem 2rem;border-bottom:.5px solid var(--rule-faint);}
+  .hero a{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink3);text-decoration:none;}
+  h1{font-family:'Cinzel',serif;font-weight:600;font-size:30px;letter-spacing:.08em;color:var(--ink);margin:.6rem 0 .3rem;}
+  .hero p{color:var(--ink2);font-style:italic;font-size:17px;}
+  .page{max-width:1040px;margin:0 auto;padding:2rem 1.25rem;}
+  h2{font-family:'Cinzel',serif;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);margin:2.2rem 0 1rem;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;}
+  .pc{background:var(--card-bg);border:.5px solid var(--card-border);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;}
+  .pc .por{aspect-ratio:3/4;background:var(--bg3);position:relative;display:flex;align-items:center;justify-content:center;color:var(--ink3);font-style:italic;font-size:14px;}
+  .pc .por img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+  .pc .av{width:64px;height:64px;border-radius:50%;border:2px solid var(--bg2);background:var(--bg3);margin:-34px auto 0;position:relative;overflow:hidden;box-shadow:0 0 0 1px var(--rule);}
+  .pc .av img{width:100%;height:100%;object-fit:cover;}
+  .pc .nm{font-family:'Cinzel',serif;font-size:15px;text-align:center;margin-top:6px;}
+  .pc .pl{font-size:13px;color:var(--ink3);text-align:center;font-style:italic;margin-bottom:8px;}
+  .pc .links{display:flex;gap:6px;justify-content:center;padding:0 10px 12px;flex-wrap:wrap;}
+  button,.btn{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:none;border:1px solid var(--rule);color:var(--ink2);border-radius:4px;padding:6px 10px;cursor:pointer;}
+  button:hover{border-color:var(--gold);color:var(--gold);}
+  button:disabled{opacity:.4;cursor:default;}
+  button.primary{border-color:var(--gold);color:var(--gold);}
+  .panel{background:var(--card-bg);border:.5px solid var(--card-border);border-radius:8px;padding:18px;display:grid;grid-template-columns:1fr 300px;gap:20px;}
+  @media(max-width:720px){.panel{grid-template-columns:1fr;}}
+  label{display:block;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin:12px 0 4px;}
+  label:first-child{margin-top:0;}
+  select,input[type=password],input[type=file]{width:100%;font:inherit;font-size:16px;background:var(--bg2);color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:6px 8px;}
+  .kinds{display:flex;gap:8px;}
+  .kinds button.on{border-color:var(--gold);color:var(--gold);background:rgba(212,169,64,.08);}
+  .stage{background:var(--bg2);border:1px dashed var(--rule);border-radius:6px;display:flex;align-items:center;justify-content:center;min-height:300px;position:relative;}
+  canvas{display:block;max-width:100%;touch-action:none;}
+  .stage.avatar canvas{border-radius:50%;cursor:grab;}
+  .zoom{width:100%;margin-top:10px;accent-color:var(--gold);}
+  .note{font-size:14px;color:var(--ink3);margin-top:10px;}
+  .status{margin-top:12px;font-size:15px;min-height:1.4em;}
+  .status.ok{color:var(--teal);} .status.err{color:var(--pink);}
+  .use{font-size:15px;color:var(--ink2);}
+  .use li{margin:0 0 .4rem 1.1rem;}
+  code{font-size:14px;color:var(--gold);word-break:break-all;}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>Satchel</h1>
+  <p>Portraits and avatars for characters in other games.</p>
+</div>
+<div class="page">
+  <div class="grid" id="grid"></div>
+
+  <h2>Add or update</h2>
+  <div class="panel">
+    <div>
+      <label for="who">Character</label>
+      <input type="text" id="who" list="known" placeholder="e.g. zhael" autocomplete="off" style="width:100%;font:inherit;font-size:16px;background:var(--bg2);color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:6px 8px;">
+      <datalist id="known"></datalist>
+      <label for="pass">Passcode</label>
+      <input type="password" id="pass" autocomplete="current-password">
+      <label>Picture</label>
+      <div class="kinds"><button type="button" data-k="portrait" class="on">Portrait</button><button type="button" data-k="avatar">Avatar</button></div>
+      <label for="file">Image</label>
+      <input type="file" id="file" accept="image/*">
+      <div class="note" id="hint"></div>
+      <div style="margin-top:14px"><button class="primary" id="go" disabled>Upload</button></div>
+      <div class="status" id="status"></div>
+    </div>
+    <div>
+      <div class="stage" id="stage"><span class="note">Preview</span></div>
+      <input type="range" class="zoom" id="zoom" min="1" max="4" step="0.01" value="1" hidden>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var SITE = location.origin;
+  var party = [], kind = 'portrait', img = null, zoom = 1, ox = 0, oy = 0, lastLink = {};
+  var $ = function(id){ return document.getElementById(id); };
+  var HINT = {
+    portrait: 'Saved as a JPEG, up to 1200px on the long side.',
+    avatar: 'Saved as a 512px square PNG. Drag to position, slide to zoom.'
+  };
+
+  function url(slug, k){ return SITE + '/satchel/' + slug + '/' + (k === 'portrait' ? 'portrait.jpg' : 'avatar.png'); }
+
+  function card(p){
+    var t = Date.now();
+    var el = document.createElement('div');
+    el.className = 'pc';
+    el.innerHTML =
+      '<div class="por"><span>No portrait yet</span><img alt="" hidden></div>' +
+      '<div class="av"><img alt="" hidden></div>' +
+      '<div class="nm"></div><div class="pl"></div>' +
+      '<div class="links"><button data-k="portrait">Copy portrait</button><button data-k="avatar">Copy avatar</button></div>';
+    el.querySelector('.nm').textContent = p.name;
+    el.querySelector('.pl').remove();
+    [['.por img','portrait'],['.av img','avatar']].forEach(function(pair){
+      var im = el.querySelector(pair[0]);
+      im.onload = function(){ im.hidden = false; };
+      im.src = url(p.slug, pair[1]) + '?t=' + t;
+    });
+    el.querySelectorAll('.links button').forEach(function(b){
+      b.onclick = function(){
+        var k = b.getAttribute('data-k');
+        var link = lastLink[p.slug + k] || url(p.slug, k);
+        navigator.clipboard.writeText(link).then(function(){
+          var o = b.textContent; b.textContent = 'Copied'; setTimeout(function(){ b.textContent = o; }, 1200);
+        });
+      };
+    });
+    return el;
+  }
+
+  function draw(){
+    var stage = $('stage');
+    if (!img) { stage.innerHTML = '<span class="note">Preview</span>'; $('zoom').hidden = true; return; }
+    var c = stage.querySelector('canvas');
+    if (!c) { stage.innerHTML = ''; c = document.createElement('canvas'); stage.appendChild(c); bindDrag(c); }
+    stage.className = 'stage' + (kind === 'avatar' ? ' avatar' : '');
+    $('zoom').hidden = kind !== 'avatar';
+    var ctx = c.getContext('2d');
+    if (kind === 'portrait') {
+      var s = Math.min(280 / img.width, 360 / img.height);
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+    } else {
+      c.width = c.height = 280;
+      paintSquare(ctx, 280);
+    }
+  }
+
+  function paintSquare(ctx, size){
+    var base = Math.max(size / img.width, size / img.height) * zoom;
+    var w = img.width * base, h = img.height * base;
+    var maxX = Math.max(0, (w - size) / 2), maxY = Math.max(0, (h - size) / 2);
+    ox = Math.max(-maxX, Math.min(maxX, ox)); oy = Math.max(-maxY, Math.min(maxY, oy));
+    ctx.clearRect(0, 0, size, size);
+    ctx.drawImage(img, (size - w) / 2 + ox * size / 280, (size - h) / 2 + oy * size / 280, w, h);
+  }
+
+  function bindDrag(c){
+    var drag = null;
+    c.addEventListener('pointerdown', function(e){ if (kind !== 'avatar') return; drag = { x: e.clientX, y: e.clientY, ox: ox, oy: oy }; c.setPointerCapture(e.pointerId); });
+    c.addEventListener('pointermove', function(e){ if (!drag) return; ox = drag.ox + (e.clientX - drag.x); oy = drag.oy + (e.clientY - drag.y); draw(); });
+    c.addEventListener('pointerup', function(){ drag = null; });
+    c.addEventListener('pointercancel', function(){ drag = null; });
+  }
+
+  function output(){
+    var c = document.createElement('canvas'), ctx = c.getContext('2d');
+    if (kind === 'portrait') {
+      var s = Math.min(1, 1200 / Math.max(img.width, img.height));
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      ctx.fillStyle = '#1a1208'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      return c.toDataURL('image/jpeg', 0.88);
+    }
+    c.width = c.height = 512;
+    paintSquare(ctx, 512);
+    return c.toDataURL('image/png');
+  }
+
+  var slugOf = function(v){ return v.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); };
+  function ready(){ $('go').disabled = !(img && $('pass').value && slugOf($('who').value)); }
+
+  function setKind(k){
+    kind = k; zoom = 1; ox = oy = 0; $('zoom').value = 1;
+    document.querySelectorAll('.kinds button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-k') === k); });
+    $('hint').textContent = HINT[k];
+    draw();
+  }
+
+  document.querySelectorAll('.kinds button').forEach(function(b){ b.onclick = function(){ setKind(b.getAttribute('data-k')); }; });
+  $('zoom').oninput = function(){ zoom = parseFloat(this.value); draw(); };
+  $('file').onchange = function(){
+    var f = this.files && this.files[0];
+    $('status').textContent = ''; $('status').className = 'status';
+    if (!f) { img = null; draw(); ready(); return; }
+    var r = new FileReader();
+    r.onload = function(){
+      var i = new Image();
+      i.onload = function(){ img = i; zoom = 1; ox = oy = 0; $('zoom').value = 1; draw(); ready(); };
+      i.onerror = function(){ img = null; draw(); ready(); $('status').textContent = "That file isn't an image this browser can read."; $('status').className = 'status err'; };
+      i.src = r.result;
+    };
+    r.readAsDataURL(f);
+  };
+  $('pass').oninput = ready;
+  $('who').oninput = ready;
+  try { $('pass').value = localStorage.getItem('abelon-satchel-pass') || ''; } catch (e) {}
+
+  $('go').onclick = function(){
+    var slug = slugOf($('who').value), pass = $('pass').value, k = kind;
+    $('go').disabled = true;
+    $('status').textContent = 'Uploading…'; $('status').className = 'status';
+    fetch('/api/party-upload', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ collection: 'satchel', character: slug, kind: k, passcode: pass, image: output() })
+    }).then(function(r){ return r.json().catch(function(){ return { error: 'Upload failed (' + r.status + ')' }; }); })
+      .then(function(res){
+        if (!res.ok) throw new Error(res.error || 'Upload failed');
+        try { localStorage.setItem('abelon-satchel-pass', pass); } catch (e) {}
+        lastLink[slug + k] = res.versioned;
+        $('status').textContent = 'Saved. It will be live in about a minute.';
+        if (!party.some(function(q){ return q.slug === slug; })) { var np = { slug: slug, name: titleOf(slug) }; party.push(np); $('grid').appendChild(card(np)); }
+        $('status').className = 'status ok';
+      })
+      .catch(function(err){ $('status').textContent = err.message; $('status').className = 'status err'; })
+      .then(ready);
+  };
+
+  var titleOf = function(s){ return s.split('-').map(function(w){ return w.charAt(0).toUpperCase() + w.slice(1); }).join(' '); };
+  fetch('https://api.github.com/repos/coldsnapdev/abelon-site/contents/satchel?ref=main')
+    .then(function(r){ return r.ok ? r.json() : []; })
+    .catch(function(){ return []; })
+    .then(function(list){
+      var g = $('grid'), dl = $('known');
+      (Array.isArray(list) ? list : []).filter(function(x){ return x.type === 'dir'; }).forEach(function(x){
+        var p = { slug: x.name, name: titleOf(x.name) };
+        party.push(p); g.appendChild(card(p));
+        var o = document.createElement('option'); o.value = x.name; dl.appendChild(o);
+      });
+    });
+  setKind('portrait');
+})();
+</script>
+</body>
+</html>
