@@ -14,9 +14,16 @@ const json = (status, body) =>
 export default async (req) => {
   if (req.method !== "POST") return json(405, { error: "POST only" });
   const token = process.env.GITHUB_TOKEN;
-  let keys;
-  try { keys = JSON.parse(process.env.PARTY_KEYS || "{}"); } catch { keys = {}; }
-  if (!token || !Object.keys(keys).length) return json(500, { error: "Uploads aren't set up yet. Ask Simon." });
+  const rawKeys = process.env.PARTY_KEYS;
+  let keys = {};
+  let keysProblem = "";
+  if (!rawKeys) keysProblem = "PARTY_KEYS isn't set";
+  else {
+    try { keys = JSON.parse(rawKeys); } catch { keysProblem = "PARTY_KEYS isn't valid JSON (check for curly quotes)"; }
+    if (!keysProblem && (typeof keys !== "object" || !keys || !Object.keys(keys).length)) keysProblem = "PARTY_KEYS is empty";
+  }
+  const missing = [!token && "GITHUB_TOKEN isn't set", keysProblem].filter(Boolean);
+  if (missing.length) return json(500, { error: `Uploads aren't set up yet: ${missing.join("; ")}.` });
 
   let body;
   try { body = await req.json(); } catch { return json(400, { error: "Bad request" }); }
