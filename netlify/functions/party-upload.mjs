@@ -77,8 +77,8 @@ export default async (req) => {
   if (!put.ok) return json(502, { error: "Couldn't save to GitHub" });
   const out = await put.json();
   const v = (out.content && out.content.sha || "").slice(0, 8);
-  const site = new URL(req.url).origin;
-  return json(200, { ok: true, url: `${site}/${path}`, versioned: `${site}/${path}?v=${v}` });
+  const raw = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${path}`;
+  return json(200, { ok: true, url: raw, versioned: `${raw}?v=${v}` });
 };
 
 export const config = { path: "/api/party-upload" };
