@@ -91,7 +91,7 @@
   };
 
   // The upload helper (a Cloudflare Worker, see cloudflare/party-upload-worker.js).
-  var UPLOAD_URL = '';
+  var UPLOAD_URL = 'https://abelon-party-upload.simon-chilley.workers.dev';
   var RAW = 'https://raw.githubusercontent.com/coldsnapdev/abelon-site/main/';
   function url(slug, k){ return RAW + 'satchel/' + slug + '/' + (k === 'portrait' ? 'portrait.jpg' : 'avatar.png'); }
 
