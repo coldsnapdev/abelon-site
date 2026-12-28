@@ -22,6 +22,17 @@ function cors(req) {
   };
 }
 
+async function ghError(res, doing) {
+  let msg = "";
+  try { msg = (await res.json()).message || ""; } catch {}
+  const hint =
+    res.status === 401 ? "the token is wrong or expired" :
+    res.status === 403 ? "the token can't write to abelon-site (check its repository access and Contents permission, or approval by the coldsnapdev organisation)" :
+    res.status === 404 ? "the token can't see abelon-site (give it access to that repository, with coldsnapdev as resource owner)" :
+    "";
+  return `GitHub refused ${doing} (${res.status}${msg ? ": " + msg : ""})${hint ? ": " + hint : ""}.`;
+}
+
 export default {
   async fetch(req, env) {
     const json = (status, body) =>
@@ -29,7 +40,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req) });
     if (req.method !== "POST") return json(405, { error: "POST only" });
 
-    const token = env.GITHUB_TOKEN;
+    const token = (env.GITHUB_TOKEN || "").trim().replace(/^Bearer\s+/i, "");
     let keys = {};
     let keysProblem = "";
     if (!env.PARTY_KEYS) keysProblem = "PARTY_KEYS isn't set";
@@ -75,7 +86,7 @@ export default {
     let sha;
     const cur = await fetch(`${api}?ref=${BRANCH}`, { headers });
     if (cur.ok) sha = (await cur.json()).sha;
-    else if (cur.status !== 404) return json(502, { error: "Couldn't reach GitHub" });
+    else if (cur.status !== 404) return json(502, { error: await ghError(cur, "reading") });
 
     const who = !satchel && pass === keys[slug] ? slug : "dm";
     const put = await fetch(api, {
@@ -88,7 +99,7 @@ export default {
         ...(sha ? { sha } : {}),
       }),
     });
-    if (!put.ok) return json(502, { error: "Couldn't save to GitHub" });
+    if (!put.ok) return json(502, { error: await ghError(put, "saving") });
     const out = await put.json();
     const v = ((out.content && out.content.sha) || "").slice(0, 8);
     const raw = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${path}`;
