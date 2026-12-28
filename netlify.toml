@@ -1,20 +1,10 @@
-[functions]
-  directory = "netlify/functions"
-
-# Picture uploads commit to party/ and satchel/. Those files are served straight
-# from GitHub (below), so a commit that only touches them doesn't need a deploy.
+# The site now lives on GitHub Pages: https://coldsnapdev.github.io/abelon-site/
+# If Netlify ever deploys this again, every old link forwards there.
 [build]
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)party' ':(exclude)satchel'"
 
-# Old abelon.netlify.app/party/... and /satchel/... links keep working, always fresh.
 [[redirects]]
-  from = "/party/*"
-  to = "https://raw.githubusercontent.com/coldsnapdev/abelon-site/main/party/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/satchel/*"
-  to = "https://raw.githubusercontent.com/coldsnapdev/abelon-site/main/satchel/:splat"
-  status = 200
+  from = "/*"
+  to = "https://coldsnapdev.github.io/abelon-site/:splat"
+  status = 301
   force = true

@@ -49,7 +49,7 @@
 </head>
 <body>
 <div class="hero">
-  <a href="https://abelon.netlify.app/">Abelon</a>
+  <a href="./">Abelon</a>
   <h1>The Party</h1>
   <p>Portraits and avatars, hosted here so they can be linked from anywhere.</p>
 </div>
@@ -95,6 +95,8 @@
     avatar: 'Saved as a 512px square PNG. Drag to position, slide to zoom.'
   };
 
+  // The upload helper (a Cloudflare Worker, see cloudflare/party-upload-worker.js).
+  var UPLOAD_URL = '';
   var RAW = 'https://raw.githubusercontent.com/coldsnapdev/abelon-site/main/';
   function url(slug, k){ return RAW + 'party/' + slug + '/' + (k === 'portrait' ? 'portrait.jpg' : 'avatar.png'); }
 
@@ -207,9 +209,10 @@
 
   $('go').onclick = function(){
     var slug = $('who').value, pass = $('pass').value, k = kind;
+    if (!UPLOAD_URL) { $('status').textContent = 'Uploads are being moved. Back soon.'; $('status').className = 'status err'; return; }
     $('go').disabled = true;
     $('status').textContent = 'Uploading…'; $('status').className = 'status';
-    fetch('/api/party-upload', {
+    fetch(UPLOAD_URL, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ character: slug, kind: k, passcode: pass, image: output() })
